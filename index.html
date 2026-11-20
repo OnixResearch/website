@@ -104,21 +104,24 @@ h1 { margin-top: 0; font-family: var(--display); font-weight: 300; font-size: cl
 @keyframes breathe { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
 
 /* Projects: hairline-framed, lettered like the figures in a manual. */
-.projects { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
+/* Fourteen projects in two rows of seven. */
+.projects { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
 .projects li { border-left: 1px solid var(--hair); }
-.projects li:first-child { border-left: 0; }
-.projects a { display: block; height: 100%; padding: 1.1rem; text-decoration: none; }
+.projects li:nth-child(7n+1) { border-left: 0; }
+.projects li:nth-child(n+8) { border-top: 1px solid var(--hair); }
+.projects a { display: block; height: 100%; padding: .9rem; text-decoration: none; }
 .projects a:hover, .projects a:focus-visible { background: rgb(242 242 242 / 7%); outline-offset: -3px; }
-.projects .name { display: block; font-family: var(--display); font-weight: 300; font-size: 1.5rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+.projects .name { display: block; font-family: var(--display); font-weight: 300; font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; }
 .projects .name::after { content: " →"; color: var(--px-live); }
-.projects .what { display: block; margin-top: .35rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+.projects .what { display: block; margin-top: .35rem; font-size: .8125rem; line-height: 1.45; color: var(--muted); }
 @media (prefers-color-scheme: light) { .btn.solid .arrow { background: #f2f2f2; color: #0f0f0f; } .projects a:hover, .projects a:focus-visible { background: rgb(0 0 0 / 6%); } }
 
 
-@media (min-width: 60.01rem) and (max-width: 68rem) {
-  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .projects li:nth-child(3n+1) { border-left: 0; }
-  .projects li:nth-child(n+4) { border-top: 1px solid var(--hair); }
+@media (min-width: 60.01rem) and (max-width: 76rem) {
+  .projects { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .projects li:nth-child(7n+1) { border-left: 1px solid var(--hair); }
+  .projects li:nth-child(5n+1) { border-left: 0; }
+  .projects li:nth-child(n+6) { border-top: 1px solid var(--hair); }
 }
 @media (max-width: 60rem) {
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; padding-top: .75rem; }
@@ -126,8 +129,9 @@ h1 { margin-top: 0; font-family: var(--display); font-weight: 300; font-size: cl
   .copy { padding-right: 0; }
   h1 { max-width: none; }
   .projects { grid-template-columns: minmax(0, 1fr); }
-  .projects li { border-left: 0; border-top: 1px solid var(--hair); }
+  .projects li, .projects li:nth-child(7n+1) { border-left: 0; border-top: 1px solid var(--hair); }
   .projects li:first-child { border-top: 0; }
+  .projects .name { font-size: 1.3rem; }
   .guides { background-size: calc(100% / 4) 100%; }
   body::before { background: radial-gradient(ellipse 70% 28% at 50% 20%, rgb(255 255 255 / 11%), transparent 70%); }
   .glyphs { -webkit-mask-image: radial-gradient(ellipse 60% 24% at 50% 20%, #000 0%, transparent 72%); mask-image: radial-gradient(ellipse 60% 24% at 50% 20%, #000 0%, transparent 72%); }
@@ -180,6 +184,14 @@ h1 { margin-top: 0; font-family: var(--display); font-weight: 300; font-size: cl
         <li><a href="/lattice"><span class="name">Lattice</span><span class="what">Workflow runtime where agent output never expands authority.</span></a></li>
         <li><a href="/mantle"><span class="name">Mantle</span><span class="what">Typed, sandboxed builds on the Nix store protocol.</span></a></li>
         <li><a href="/noble"><span class="name">Noble</span><span class="what">Typed concatenative language that compiles to WebAssembly.</span></a></li>
+        <li><a href="/valence"><span class="name">Valence</span><span class="what">Evidence identity and validation for the trust stack.</span></a></li>
+        <li><a href="/choregraph"><span class="name">Choregraph</span><span class="what">Bounded workflow graphs with checked, replayable decisions.</span></a></li>
+        <li><a href="/terrane"><span class="name">Terrane</span><span class="what">Machine-checked building blocks for reliable systems.</span></a></li>
+        <li><a href="/aspen"><span class="name">Aspen</span><span class="what">Distributed runtime with explicit authority and deterministic replay.</span></a></li>
+        <li><a href="/nix-redox"><span class="name">nix-redox</span><span class="what">A complete Redox OS distribution built from source with Nix.</span></a></li>
+        <li><a href="/chaoscontrol"><span class="name">ChaosControl</span><span class="what">Deterministic VMM for simulation testing of distributed systems.</span></a></li>
+        <li><a href="/mneme"><span class="name">Mneme</span><span class="what">Typed memory engine with an independently checked decision kernel.</span></a></li>
+        <li><a href="/animus"><span class="name">Animus</span><span class="what">Modular agent-harness framework with swappable adapters.</span></a></li>
       </ul>
     </nav>
   </main>
