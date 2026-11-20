@@ -14,7 +14,7 @@ Source for [onixresearch.com](https://onixresearch.com), the Onix Research landi
   - Choregraph: a directed graph of twelve nodes in five ranks, with pulses passing down it rank after rank, in aqua.
   - Terrane: a block of crust bounded by a fault, its rock layers stepping down where the fault crosses, in indigo.
   - Aspen: an aspen grove of seven trees, each a pale trunk with a crown of leaves that quake, in gold with pale bark.
-  - nix-redox: a snowflake of exchange arrows: six arrows round an open centre, alternately pointing out (red) and in (pale), joined by a thin hexagon, with light running along each. The red and pale gray are the colours of that repository's mark (`site/assets/favicon.svg`).
+  - nix-redox: one lambda made of two arrows: the long stroke a red arrow running up and out, the leg a pale arrow running down and away, with light running along each. The lambda is for Nix and the two opposed arrows for redox. The red and pale gray are the colours of that repository's mark (`site/assets/favicon.svg`).
   - ChaosControl: a cut emerald, a round brilliant whose flat facets catch a fixed light in turn as it goes round, in emerald green.
   - Mneme: a neuron with forking dendrites and one axon, signals running in and out, in rose. Its copy and links are for the public `mneme-core` repository.
   - Animus: a flame without a wick, made of three nested translucent shells that waver, in white.
