@@ -20,8 +20,7 @@
 <style>
 /* The Mantle project page. Same language as index.html and the other project pages (neutral gray field, Oswald Light
    uppercase, Mona Sans labels, gray viewport frame, 12-column guides, hairline frames). Its centrepiece is a planet cut open
-   to its mantle, for the name, drawn as a pixel Gaussian splat in olivine, the green rock the upper mantle is made of.
-   Olivine is the only colour on the page. */
+   to its mantle, for the name, drawn as a pixel Gaussian splat in violet. Violet is the only colour on the page. */
 :root {
   --accent: #4a4a4a;
   --bg: #0b0b0b;
@@ -29,7 +28,7 @@
   --frame: #5c5c5c;
   --muted: #a8a8a8;
   --px-live: #c4c4c4;
-  --olivine: #b8db38;       /* olivine: the planet in the still fallback (the live splat carries its own copy) */
+  --violet: #9e6bff;        /* violet: the planet in the still fallback (the live splat carries its own copy) */
   --hair: rgba(242, 242, 242, .18);
   --wash: rgb(242 242 242 / 5%);
   --display: Oswald, "Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif;
@@ -38,7 +37,7 @@
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
-  :root { --bg: #f2f2f2; --fg: #0f0f0f; --muted: #4d4d4d; --frame: #1a1a1a; --accent: #0f0f0f; --px-live: #9a9a9a; --olivine: #66800d; --hair: rgba(0, 0, 0, .28); --wash: rgb(0 0 0 / 5%); color-scheme: light; }
+  :root { --bg: #f2f2f2; --fg: #0f0f0f; --muted: #4d4d4d; --frame: #1a1a1a; --accent: #0f0f0f; --px-live: #9a9a9a; --violet: #5c33bf; --hair: rgba(0, 0, 0, .28); --wash: rgb(0 0 0 / 5%); color-scheme: light; }
 }
 
 * { box-sizing: border-box; }
@@ -94,7 +93,7 @@ h1 { font-family: var(--display); font-weight: 300; font-size: clamp(2.9rem, 5.6
 .mantle { position: relative; grid-column: 8 / -1; justify-self: center; width: 100%; height: min(58vh, 33rem); display: grid; place-items: center; touch-action: pan-y; cursor: grab; }
 .mantle.held { cursor: grabbing; }
 .mantle svg, .mantle canvas { grid-area: 1 / 1; height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; }
-.mantle svg { display: block; shape-rendering: crispEdges; fill: var(--olivine); }
+.mantle svg { display: block; shape-rendering: crispEdges; fill: var(--violet); }
 .mantle canvas { display: none; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
 .mantle.splat-on canvas { display: block; }
 .mantle.splat-on svg { display: none; }
@@ -341,11 +340,11 @@ mantle build examples/hello.ncl --no-substitute</code></pre>
   // buffer, so the near side covers the far one. The surface is lit where it stands, by a fixed light from the upper left;
   // the cut faces mostly carry their own light, the core beating and the mantle rippling outward as if it were turning
   // over. Coverage and value are each ordered-dithered (five steps of alpha, eight of value), so the planet keeps its
-  // green on either theme's field.
+  // violet on either theme's field.
   // p < 1 is the load intro; s in [0, 1) is the place in the loop.
   function render(yaw, pitch, p, s) {
     var cY = Math.cos(yaw), sY = Math.sin(yaw), cP = Math.cos(pitch), sP = Math.sin(pitch), fade = sm(0, .3, p), back = sm(.75, 1, p),
-        n = 0, q, beat = .5 + .5 * Math.cos(6.2832 * 12 * s), T = light ? [.4, .5, .05] : [.72, .86, .22], HL = light ? [.8, .88, .45] : [.97, 1, .78];   // olivine, the green rock of the upper mantle; deepened on the light field
+        n = 0, q, beat = .5 + .5 * Math.cos(6.2832 * 12 * s), T = light ? [.36, .2, .75] : [.62, .42, 1], HL = light ? [.78, .68, 1] : [.94, .89, 1];   // violet (#9e6bff); deepened on the light field
     for (i = 0; i < N; i++) {
       o = i * 9; var x = S[o], y = S[o + 1], z = S[o + 2], v = S[o + 3], t = S[o + 7], al = .92, r, g, b;
       if (t < 2) {                                  // turn the normal with the solid, then light it
