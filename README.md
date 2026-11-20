@@ -13,7 +13,7 @@ Source for [onixresearch.com](https://onixresearch.com), the Onix Research landi
   - Valence: a molecule: one atom making four bonds, each carrying the pair of electrons it shares, in fuchsia.
   - Choregraph: a directed graph of twelve nodes in five ranks, with pulses passing down it rank after rank, in aqua.
   - Terrane: a block of crust bounded by a fault, its rock layers stepping down where the fault crosses, in green.
-  - Aspen: an aspen with a pale trunk and a crown of about a thousand leaves that quake, in gold with pale bark.
+  - Aspen: an aspen grove of seven trees, each a pale trunk with a crown of leaves that quake, in gold with pale bark.
   - nix-redox: the nix-redox mark (`site/assets/favicon.svg` in that repository), built: two arrows passing each other as tubes, pale gray and red, with light running along each.
   - ChaosControl: a cut emerald, a round brilliant whose flat facets catch a fixed light in turn as it goes round, in emerald green.
   - Mneme: a neuron with forking dendrites and one axon, signals running in and out, in rose. Its copy and links are for the public `mneme-core` repository.
