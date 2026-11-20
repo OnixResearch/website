@@ -7,16 +7,16 @@ GET = "() => document.querySelector('.door canvas').toDataURL()"
 def grab(pg): return np.array(Image.open(io.BytesIO(base64.b64decode(pg.evaluate(GET).split(',')[1]))).convert('RGBA'))
 def h(a): return hashlib.sha1(a.tobytes()).hexdigest()[:10]
 def diff(a, b): return int((a != b).any(2).sum())
-def gif(frames, path, bg, limit=1_000_000):
+def gif(frames, path, bg, limit=1_000_000, ms=125):
     import os
-    for size in [(320, 400), (240, 300), (160, 200)]:
+    for size, stride in [((320, 400), 1), ((240, 300), 1), ((240, 300), 2), ((160, 200), 2)]:
         ims = []
-        for a in frames:
+        for a in frames[::stride]:
             im = Image.fromarray(a); base = Image.new('RGBA', im.size, bg); base.alpha_composite(im)
             ims.append(base.convert('RGB').resize(size, Image.NEAREST).quantize(6, dither=Image.Dither.NONE))
-        ims[0].save(path, save_all=True, append_images=ims[1:], duration=120, loop=0, optimize=False, disposal=1)
+        ims[0].save(path, save_all=True, append_images=ims[1:], duration=round(ms * stride / 10) * 10, loop=0, optimize=False, disposal=1)
         if os.path.getsize(path) <= limit: break
-    print('gif', path, size, os.path.getsize(path), 'bytes', len(frames), 'frames')
+    print('gif', path, size, 'every', stride, 'frame(s)', os.path.getsize(path), 'bytes', len(ims), 'frames', round(ms * stride / 10) * 10, 'ms each')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     pg = b.new_page(viewport={'width': 1440, 'height': 900}, color_scheme='dark', reduced_motion='reduce'); errs = []

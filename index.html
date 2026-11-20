@@ -296,11 +296,12 @@ h1 { margin-top: 0; font-family: var(--display); font-weight: 300; font-size: cl
     cx.putImageData(img, 0, 0);
   }
   // ---- animation: a one-shot assemble on load, then an endless push toward the one door ----
-  // The arch rings never move or scale. Everything around them flows toward the camera: halo shells swell out of the doorway,
+  // The door never moves or scales. Everything around it flows toward the camera: the arch rings slide outward one slot at a time
+  // (born at the door, fading past the outer ring), halo shells swell out of the doorway,
   // part of the door light pours out and spreads, the floor light rushes along the floor, and dust, motes and glints stream past.
   // Each wraps in depth with a fade at both ends, its depth (start + laps * t) mod 1 for a whole number of laps, so frame NF is frame 0. Frames step at 8 fps; the clock runs
   // only while the door is on screen and the tab is visible, so the intro resumes where it stopped. Reduced motion: formed door, still.
-  var rm = matchMedia('(prefers-reduced-motion: reduce)'), seen = true, timer = 0, FPS = 8, LOOP = 12, NF = LOOP * FPS, NI = 26, RAMP = 16,
+  var rm = matchMedia('(prefers-reduced-motion: reduce)'), seen = true, timer = 0, FPS = 8, LOOP = 24, NF = LOOP * FPS, NI = 26, RAMP = 16,
       ZF = -1, ZL = 2.6, CL = new Uint8Array(NS), U0 = new Float32Array(NS), OFF = new Float32Array(NB * 4), acc = 0, lastT = 0, G = -1;
   var FR = new Float32Array(NS), NH = 0, h = 0;
   for (i = 0; i < NS; i++) if (S0[i * 10 + 9] === 1 && S0[i * 10 + 3] === .5) NH++;
@@ -309,6 +310,7 @@ h1 { margin-top: 0; font-family: var(--display); font-weight: 300; font-size: cl
     CL[i] = ty === 0 ? 0 : ty === 2 ? (i >= NB ? 5 : 3) : S0[o + 3] === .5 ? 4 : i >= NB ? 6 : S0[o + 2] < -.95 ? (i % 3 || S0[o + 7] < .35 ? 1 : 7) : 2;
     U0[i] = CL[i] === 4 ? h++ / NH : CL[i] === 7 || CL[i] === 2 ? R() : (S0[o + 2] - ZF) / ZL;
     if (CL[i] === 2) FR[i] = S0[o] / (.3 + .22 * (S0[o + 2] + .9));
+    if (CL[i] === 0) FR[i] = Math.round((S0[o + 2] + .8) / .16);   // which of the six rings
     if (i >= NB) continue;
     var u1 = R() * 6.2832, u2 = R() * 2 - 1, rr = .35 + R() * .7, sq = Math.sqrt(1 - u2 * u2);
     OFF[i * 4] = rr * sq * Math.cos(u1); OFF[i * 4 + 1] = rr * u2 + .4; OFF[i * 4 + 2] = rr * sq * Math.sin(u1); OFF[i * 4 + 3] = R();
@@ -316,26 +318,35 @@ h1 { margin-top: 0; font-family: var(--display); font-weight: 300; font-size: cl
   function sm(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
   var VG = new Float32Array(W * H);                 // soft edge so the push never shows the canvas rectangle
   for (i = 0; i < W * H; i++) { var vx = i % W + .5, vy = (i / W | 0) + .5; VG[i] = sm(0, 18, Math.min(vx, W - vx)) * sm(0, 18, Math.min(vy, H - vy)); }
-  function place(s) {                               // s in [0, 1): the arch rings stay put; every light around them laps a whole number of times
+  function place(s) {                               // s in [0, 1): the door stays put; the rings and every light around it lap a whole number of times
     S.set(S0); SC.fill(1);
     for (var n = 0; n < NS; n++) {
-      var c = CL[n]; if (c < 2) continue;
+      var c = CL[n]; if (c === 1) continue;
       var q = n * 10, u, z, k;
+      if (c === 0) {                                // each ring slides one slot outward every LOOP / 6 s (4 s), swelling with the tunnel's flare;
+        var ri = FR[n], r = ri + 6 * s;       // it is born just inside the door at slot -0.5 and fades out past the outer ring
+        r -= 6 * Math.floor((r + .5) / 6);
+        k = (.30 + .095 * r) / (.30 + .095 * ri);
+        S[q] = S0[q] * k; if (S0[q + 1] > CY) S[q + 1] = CY + (S0[q + 1] - CY) * k;
+        S[q + 2] = S0[q + 2] + .16 * (r - ri); SC[n] = Math.sqrt(k);
+        S[q + 7] = Math.min(1, Math.max(.12, S0[q + 7] - .13 * (r - ri)));
+        S[q + 8] = S0[q + 8] * sm(-.5, 0, r) * (1 - sm(5, 5.5, r)); continue;
+      }
       if (c === 4) {                                // halo shells leave the doorway, swell and fade as they pass you
-        u = U0[n] + s; u -= Math.floor(u); S[q + 2] = -1.25 + .3 * u; SC[n] = 1 + 2.4 * u;
+        u = U0[n] + 2 * s; u -= Math.floor(u); S[q + 2] = -1.25 + .3 * u; SC[n] = 1 + 2.4 * u;
         S[q + 8] = .06 * Math.min(1, u / .25, (1 - u) / .4); continue;
       }
       if (c === 7) {                                // part of the door light pours out of the doorway, spreading as it comes
-        u = U0[n] + 2 * s; u -= Math.floor(u); k = 1 + .9 * u;
+        u = U0[n] + 4 * s; u -= Math.floor(u); k = 1 + .9 * u;
         S[q] = S0[q] * k; S[q + 1] = -.3 + (S0[q + 1] + .3) * k; S[q + 2] = -.98 + 1.3 * u; SC[n] = 1 + .8 * u;
         S[q + 7] = (.5 + .5 * S0[q + 7]) * (1 - .35 * u); S[q + 8] = S0[q + 8] * Math.min(1, u / .06) * (1 - u) * (1 - u) * .8; continue;
       }
       if (c === 2) {                                // floor light rushes along the floor; its brightness is the floor's light at that depth
-        u = U0[n] + 2 * s; u -= Math.floor(u); z = -.9 + 1.5 * u; var f = FR[n];
+        u = U0[n] + 4 * s; u -= Math.floor(u); z = -.9 + 1.5 * u; var f = FR[n];
         S[q] = f * (.3 + .22 * (z + .9)); S[q + 2] = z;
         S[q + 7] = Math.min(1, .9 * Math.exp(-(z + .9) / .5) * (1 - Math.abs(f)) + .08); S[q + 8] = S0[q + 8] * Math.min(1, u / .05, (1 - u) / .25); continue;
       }
-      u = U0[n] + s; u -= Math.floor(u);
+      u = U0[n] + 2 * s; u -= Math.floor(u);
       z = ZF + ZL * u; S[q + 2] = z; S[q + 8] = S0[q + 8] * Math.min(1, u / .12, (1 - u) / .2);
       if (c === 6) { S[q] = S0[q] * (.3 + .22 * (z + .9)); S[q + 7] = S0[q + 7] * Math.min(1, .1 + .9 * Math.exp(-(z + .9) / .9)) * (1 - .5 * Math.abs(S0[q])); }
     }
