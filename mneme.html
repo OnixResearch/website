@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mneme: a typed memory engine with an independently checked decision kernel</title>
+<meta name="description" content="Mneme Core is the standalone Rust library workspace for Mneme's typed memory engine and its independently checked decision kernel, from Onix Research.">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://onixresearch.com/mneme">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='44%2041%20373%20367'%3E%3Ctitle%3EOnix%20Research%3C/title%3E%3Cstyle%3Epath{fill:%23111}@media(prefers-color-scheme:dark){path{fill:%23f2f2f2}}%3C/style%3E%3Cpath%20fill-rule='evenodd'%20d='M227%2041h6v1h1v6h-7zM172%2061h6v6h-6zM283%2061h6v6h-6v7h-6v-7h6zM179%2067h6v7h-6zM203%2067h5v7h-6v-6h1zM253%2067h6v7h-6zM221%2079h6v6h6v-6h6v6h6v6h-6v7h6v6h-6v6h6v6h-6v-6h-6v6h-6v-6h-6v6h-6v18h-6v-5h-7v5h-4v1h-1v-1h-1v-5h-6v5h1v1h5v5h6v-4h1v-1h5v5h8v18h-13v6h-7v-24h-6v-5h-5v6h5v1h1v22h-1v1h-27v-3h1v-1h1v1h2v-3h3v-4h1v-1h1v-1h6v-6h-5v-5h-1v-1h-5v-12h-6v-6h-6v-6h-5v-5h4v-1h1v-5h3v1h3v5h-4v-1h-2v2h1v1h-1v3h5v1h1v5h6v6h11v6h4v1h1v-1h2v-6h-6v-6h-6v-12h5v6h1v6h6v6h5v-19h-5v-12h5v5h1v1h5v12h6v6h7v-6h6v-6h-6v-6h6v-6h-6v-7h6v-5h1v-1h5zM179%2080h6v6h5v1h1v5h-6v-6h-6zM202%2080h6v11h-6zM252%2080h7v11h-7v7h6v6h-6v6h6v6h6v-12h12v6h-6v19h7v-12h1v-1h5v-5h1v-1h5v1h1v5h-7v13h6v-1h6v-5h1v-1h5v6h-6v13h-6v6h-6v6h6v5h1v1h4v2h3v4h-27v-24h7v-6h-7v5h-5v24h-6v-5h-1v-1h-13v-18h7v-5h1v-1h5v-5h-6v5h-6v-18h6v-6h-6v-6h6v-6h-6v-7h6zM221%2085v6h6v-6zM233%2085v6h6v-6zM99%2085h1v1h5v7h-7v-7h1zM290%2085h6v6h-6v6h-6v-5h1v-1h5zM355%2085h1v1h1v-1h5v8h-7zM270%2086h6v12h-6zM136%2088h6v6h6v6h-6v-6h-6zM320%2088h5v5h1v1h-7v6h-6v6h-6v-5h1v-1h5v-5h1v-1h5v-5h1zM215%2091v7h6v6h6v6h6v-6h-5v-1h-1v-5h-1v-1h-5v-6zM227%2091v7h6v6h6v-6h-5v-1h-1v-6zM202%2098h6v6h-5v-1h-1zM149%20100h5v6h-6v-5h1zM215%20104v6h6v-6zM301%20107h6v4h-1v-1h-4v2h5v2h1v1h-1v2h-1v3h-3v-1h-1v-2h-1zM203%20110h5v6h-5zM116%20111h6v6h6v6h-6v-6h-6zM339%20111h6v5h-1v1h-5v6h-7v6h-6v-6h6v-1h1v-5h6zM252%20116v6h6v-6zM196%20123v6h6v-6zM220%20122h21v36h-21zM258%20123v6h6v-6zM129%20123h5v1h1v5h6v6h-6v-6h-6zM264%20129v5h-6v6h7v-5h5v-6zM277%20129v6h6v-6zM323%20129h2v1h1v5h-2v1h-4v5h-6v6h5v1h1v4h5v-6h6v1h1v4h-1v1h-6v6h-6v-5h-5v6h-6v6h6v6h4v1h2v-6h19v-1h-1v-3h6v-1h1v-5h5v6h-5v5h-7v5h-6v5h-1v1h-5v5h19v-5h6v5h6v-5h1v-1h6v-1h6v-5h7v5h-7v6h-6v1h-7v6h-6v-6h-6v6h-6v6h-7v6h-6v3h1v1h1v-1h1v2h1v2h-6v-1h-1v-6h3v-6h-6v7h-22v-37h4v-6h-5v-2h-1v-4h6v-6h6v-6h6v-5h6v-6h3zM109%20130h6v6h6v6h6v2h7v1h1v4h-1v1h-5v-4h-2v2h-5v-1h-1v-5h-6v-6h-6zM346%20130h6v5h-4v1h-1v-1h-1zM283%20135v6h6v-6zM141%20136h6v5h-6zM339%20136h6v5h-6v6h-6v-6h6zM179%20141v1h-1v4h1v1h6v-6zM277%20141v6h6v-6zM148%20141h5v6h6v6h-4v1h-1v4h1v1h-5v-2h-1v-4h-3v-2h-2v-3h3v-6h1zM148%20147v2h1v4h5v-2h-1v-4zM308%20147v6h6v-6zM86%20148h5v6h-5zM363%20148h6v6h-6zM162%20149h4v4h-4v-1h1v-1h-1zM136%20150h5v3h4v3h1v1h1v3h-5v-3h-1v-1h-5zM302%20153v6h6v-6zM92%20154h6v6h4v1h2v5h-6v-6h-6zM357%20154h5v6h-5zM109%20156h6v5h-6zM154%20160h5v6h4v36h-22v-1h-1v-5h-5v-7h5v-6h-5v-5h-6v-6h-7v-5h-6v-6h5v1h1v4h19v6h6v-11h3v2h4zM65%20163h6v6h6v6h-6v-6h-6zM390%20163h6v6h-6v6h-6v-6h6zM302%20165v6h6v-6zM153%20166v6h5v-1h1v-5zM208%20165h8v37h-21v-24h1v-1h6v-6h5v-1h1zM220%20165h21v37h-21zM245%20165h7v5h1v1h6v6h6v1h1v24h-21zM167%20170h23v1h1v5h-1v1h-5v6h-7v6h-5v5h-6zM270%20170h23v24h-5v-5h-5v-6h-6v-1h-1v-5h-6zM308%20171v6h6v-6zM135%20172v6h6v-6zM147%20172v5h6v-5zM320%20172v5h-6v6h6v-5h6v-6zM85%20172h6v5h7v1h5v5h-12v-6h-1v1h-4v-1h-1zM142%20177v1h-1v1h-1v4h7v-5h-1v-1zM109%20178h6v5h19v6h-5v1h-1v6h6v5h4v2h-1v5h-7v-1h1v-2h3v-3h-1v-1h-5v-5h-6v-7h-7v-6h-6v6h-6v-5h1v-1h5zM320%20183v6h6v-6zM189%20184h3v18h-18v-3h4v-1h2v-5h5v-5h4zM269%20184h3v4h4v5h5v5h3v1h3v3h-18zM326%20189v6h6v-6zM383%20189h5v6h-6v-5h1zM72%20190h6v6h-5v-1h-1zM84%20191h6v5h-6zM370%20191h6v5h-6v6h-13v-5h1v-1h12zM91%20196h6v1h6v5h-2v1h-4v-1h-6zM109%20197h6v5h13v6h-13v-5h-6zM345%20197h6v6h-6v5h-13v-6h1v-1h5v1h7zM141%20206h22v36h-22zM171%20206h21v36h-21zM195%20206h21v36h-21zM220%20206h21v36h-21zM245%20206h21v36h-21zM269%20206h21v36h-21zM298%20206h21v36h-21zM91%20208h4v1h1v5h5v6h-5v-6h-6v6h5v1h1v5h5v5h1v1h5v-6h-5v-6h5v-6h-5v-6h5v6h5v6h-5v6h5v6h-5v6h-5v-6h-6v5h-1v1h-5v-6h-6v6h-6v-6h6v-6h-6v-6h6v-6h-6v-5h6v5h6v-5h1zM352%20208h5v1h1v5h6v-6h5v1h1v5h5v6h-5v6h5v1h1v5h6v5h-1v1h-5v-6h-6v5h-1v1h-5v-6h-6v2h-1v4h-5v-6h-4v-6h4v-6h-4v-6h4zM376%20208h5v1h1v5h-6zM115%20213h21v23h-21zM324%20213h21v23h-21zM352%20214v6h6v-6zM364%20214v6h6v-6zM44%20219h7v8h-7zM84%20220v6h6v-6zM358%20220v6h6v-6zM409%20219h8v8h-8zM376%20220h6v6h-6zM90%20226v6h6v-6zM352%20226v6h6v-6zM364%20226v6h6v-6zM115%20241h13v6h6v-3h-3v-3h6v5h1v1h-4v6h6v-6h23v36h3v1h25v22h-1v1h-5v6h5v-5h1v-1h5v-24h6v1h1v5h13v18h-1v1h-7v5h-6v6h7v-6h5v1h1v17h1v-1h5v6h-6v-5h-7v6h-5v-1h-1v-5h-6v12h-5v5h-6v-5h5v-24h-5v11h-7v6h-5v-6h5v-5h1v-6h6v-6h-6v1h-1v5h-11v5h-6v6h-6v-6h6v-5h6v-12h5v-1h1v-5h5v-6h-6v-2h-1v-3h-4v-4h-1v1h-2v-1h-1v-3h-4v-4h-1v-2h-6v6h6v1h1v4h-6v6h6v-5h4v5h3v4h-3v-4h-4v6h-6v6h-6v6h-6v6h-6v6h-6v6h-6v-6h6v-6h6v-5h1v-1h5v-5h1v-1h5v-6h-6v-1h-6v-6h6v1h6v-6h5v-5h-5v-6h5v-6h-5v-1h-1v-1h1v-1h-1v-3h-6v6h6v3h1v2h-1v1h-5v1h-1v3h1v1h-1v1h-5v-1h-13v4h-6v-5h6v-5h7v-5h3v-1h3v-5h5v-6h-6v6h-12v-1h-7v6h-5v-1h-1v-5h-6v6h-6v-1h-6v5h-6v-5h6v-6h6v1h6v-6h6v6h6v-5h6v-1h1v-5h6v-6h-6v-3h-7v6h-6v-7h4v1h2zM323%20241h6v3h-2v1h-1v2h7v-6h12v3h6v1h1v5h-7v-6h-6v3h-6v1h-1v5h-6v6h7v-6h6v5h6v6h6v-6h6v6h7v-1h4v1h1v5h6v6h-6v-6h-6v1h-6v-6h-6v6h-6v-6h-13v1h-6v5h6v6h6v5h-12v1h-6v-5h-6v6h-6v5h5v1h1v5h5v-1h1v-1h5v7h-5v1h-6v-6h-6v-6h-6v-5h-4v-36h15v-1h2v1h5v6h6v-6h-3zM97%20243h5v1h1v5h-1v1h-12v5h-6v-5h6v-6h7zM358%20244h12v6h6v6h-6v-6h-13v-4h1zM174%20246h18v18h-2v-3h-5v-5h-5v-1h-1v-5h-5zM195%20246h21v37h-8v-5h-2v-1h-4v-5h-1v-2h-6zM220%20246h21v37h-21zM245%20246h21v24h-6v2h-1v2h-1v3h-1v1h-5v5h-7zM269%20246h18v4h-6v6h-5v5h-5v3h-2zM73%20250h5v6h-6v-5h1zM383%20250h5v6h-6v-5h1zM128%20253v6h6v-6zM167%20254h6v6h6v6h6v6h5v1h1v5h-1v1h-23zM288%20254h5v25h-23v-7h6v-6h6v-5h1v-1h5zM320%20259v6h6v-6zM314%20265v6h6v5h6v-6h-6v-5zM71%20270h7v5h-1v1h-6v6h-6v-6h6v-1h1v-1h-1zM134%20271v4h1v1h1v1h4v-6zM308%20271v6h6v-6zM384%20270h6v5h-1v1h-5zM302%20277v6h6v-6zM390%20276h6v5h-1v1h-5zM339%20281h6v5h6v5h-6v-5h-6zM259%20283h6v24h5v-23h25v-1h2v3h-3v3h-4v4h-1v2h-6v6h6v6h6v12h6v5h5v1h1v5h-6v-6h-6v-5h-12v11h6v6h-6v-6h-6v-11h-7v18h6v6h-11v-1h-1v-11h-6v6h-6v6h6v5h-6v6h-6v-6h6v-5h-6v-6h6v-6h-6v-18h6v-5h-7v-19h13v-5h1zM98%20285h6v5h-6zM357%20285h6v6h6v6h-6v-6h-6zM109%20286h6v5h-6zM220%20289h21v37h-21zM297%20289h5v5h5v1h1v1h-1v2h1v2h5v1h1v5h5v6h-5v-6h-7v-6h-6v-4h1v-2h-3v1h-3v-3h1zM92%20290h5v6h-5zM147%20294v6h6v-6zM128%20299h6v1h1v5h-7v1h-5v-1h-1v-5h6zM326%20299h6v1h7v6h6v6h6v5h-1v1h-4v-1h-1v-5h-6v-6h-7v-1h-6zM179%20301v6h6v-6zM277%20301v6h6v-6zM116%20306h6v5h-1v1h-5v5h-7v-3h1v-2h6zM259%20307v1h-1v5h6v-6zM270%20307v6h7v-6zM196%20308v5h6v-5zM191%20313v1h-1v5h6v-6zM252%20313v6h6v-6zM264%20313v6h6v-6zM277%20313v6h6v-6zM320%20312h6v6h-6zM196%20319v5h1v1h5v-6zM258%20319v6h5v-1h1v-5zM326%20319h6v5h-6zM254%20324v1h-2v6h6v-6h-1v-1zM202%20325v6h6v-1h1v-5zM333%20324h5v5h1v1h5v1h1v5h-6v-6h-7v-5h1zM116%20330h6v1h1v5h-7zM227%20330h6v6h-6v7h6v5h6v-5h-5v-1h-1v-5h1v-1h5v-6h6v6h-6v7h6v5h-6v6h6v6h-6v6h-6v-5h1v-1h5v-6h-6v6h-6v6h-6v-6h-6v-5h1v-1h5v-6h-6v6h-6v-6h6v-5h-6v-6h6v6h6v5h6v-5h-5v-1h-1v-5h1v-1h5zM155%20336h6v6h-6zM301%20336h6v6h6v5h-1v1h-5v-6h-6zM149%20342h5v6h-5v-1h-1v-4h1zM202%20343h6v5h-6zM227%20348v6h6v-6zM142%20348h6v5h-6v6h-6v-6h6zM271%20348h6v12h-5v-1h-1zM285%20348h5v6h6v6h-6v-6h-6v-5h1zM313%20348h6v5h6v6h-6v-6h-6zM173%20349h5v6h-5v5h-1v1h-5v-1h-1v-5h7zM98%20353h7v7h-7zM221%20354v6h6v-6zM355%20353h7v7h-7zM187%20354h1v1h3v5h-6v6h-6v-5h4v-1h2v-5h2zM203%20354h5v12h-6v-11h1zM253%20354h5v1h1v11h-6v-2h-1v-9h1zM278%20371h5v6h6v6h-6v-6h-6v-5h1zM178%20373h6v6h-6v6h-6v-6h6zM202%20373h6v6h-6zM253%20373h6v6h-6zM227%20401h7v6h-1v1h-6z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onix Research">
+<meta property="og:title" content="Mneme: a typed memory engine with an independently checked decision kernel">
+<meta property="og:description" content="A typed memory engine with an independently checked decision kernel.">
+<meta property="og:url" content="https://onixresearch.com/mneme">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300&family=Mona+Sans:wdth,wght@75..100,400..600&display=swap">
+<style>
+/* The Mneme project page. Same language as index.html and the other project pages (neutral gray field, Oswald Light
+   uppercase, Mona Sans labels, gray viewport frame, 12-column guides, hairline frames). Its centrepiece is a neuron, for
+   the name: Mneme is memory. A cell body, forking dendrites and one long axon, with signals running in and out. It is
+   drawn as a pixel Gaussian splat in rose, which is the only colour on the page. */
+:root {
+  --accent: #4a4a4a;
+  --bg: #0b0b0b;
+  --fg: #f2f2f2;
+  --frame: #5c5c5c;
+  --muted: #a8a8a8;
+  --px-live: #c4c4c4;
+  --c1: #ff6699;            /* the neuron in the still fallback (the live splat carries its own copy) */
+  --hair: rgba(242, 242, 242, .18);
+  --wash: rgb(242 242 242 / 5%);
+  --display: Oswald, "Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif;
+  --text: "Mona Sans", "Helvetica Neue", Helvetica, Arimo, "Liberation Sans", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f2f2f2; --fg: #0f0f0f; --muted: #4d4d4d; --frame: #1a1a1a; --accent: #0f0f0f; --px-live: #9a9a9a; --c1: #bf245c; --hair: rgba(0, 0, 0, .28); --wash: rgb(0 0 0 / 5%); color-scheme: light; }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--frame); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 4px; min-height: calc(100vh - 8px); background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; overflow-x: hidden; position: relative; }
+/* a faint neutral haze behind the neuron, kept to the first screen */
+body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: min(100vh, 56rem); pointer-events: none; background: radial-gradient(ellipse 32% 55% at 74% 46%, rgb(255 255 255 / 11%), transparent 70%); }
+@media (prefers-color-scheme: light) { body::before { background: radial-gradient(ellipse 32% 55% at 74% 46%, rgb(0 0 0 / 6%), transparent 70%); } }
+h1, h2, h3, p, ul, ol, li, pre { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+::selection { background: var(--fg); color: var(--bg); }
+:where(a):focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.skip-link { position: fixed; top: .7rem; left: 1rem; z-index: 10; padding: .6rem 1rem; background: var(--fg); color: var(--bg); border-radius: 3px; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.cap { font-family: var(--text); font-stretch: 75%; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
+
+.shell { position: relative; z-index: 1; width: min(78rem, 100% - 4rem); margin: 0 auto; padding-bottom: 1.5rem; flex: 1; display: flex; flex-direction: column; align-items: center; }
+
+.guides { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(90deg, rgb(242 242 242 / 7%) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 34rem, transparent 62rem); mask-image: linear-gradient(to bottom, #000 0, #000 34rem, transparent 62rem); }
+.guides::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: rgb(242 242 242 / 7%); }
+.glyphs { position: absolute; inset: 0 0 auto 0; height: min(100vh, 56rem); pointer-events: none; z-index: 0; opacity: .9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 11v6M11 14h6' stroke='%23a0a0a0' stroke-width='1.2'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse 30% 50% at 74% 46%, #000 0%, transparent 72%); mask-image: radial-gradient(ellipse 30% 50% at 74% 46%, #000 0%, transparent 72%); }
+@media (prefers-color-scheme: light) { .guides { background-image: linear-gradient(90deg, rgb(0 0 0 / 9%) 1px, transparent 1px); } .guides::after { background: rgb(0 0 0 / 9%); } .glyphs { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 11v6M11 14h6' stroke='%23333333' stroke-width='1.2'/%3E%3C/svg%3E"); } }
+
+.top { position: relative; z-index: 1; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0 .9rem; border-bottom: 1px solid var(--hair); }
+.top a { text-decoration: none; display: inline-flex; align-items: center; gap: .7rem; }
+.top .r:hover, .top .r:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.logo { display: block; width: 2.6rem; height: auto; aspect-ratio: 373 / 367; fill: var(--fg); shape-rendering: crispEdges; flex: none; }
+
+/* Hero: copy on the left of the 12-column grid, the neuron on the right. */
+.hero { position: relative; z-index: 1; width: 100%; min-height: min(76vh, 44rem); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; padding: clamp(1rem, 3vh, 2rem) 0; }
+.copy { grid-column: 1 / span 7; padding-right: 1.5rem; }
+.kicker { display: block; margin-bottom: 1.1rem; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 300; font-size: clamp(2.9rem, 5.6vw, 5.2rem); line-height: .98; letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
+/* a longer statement than most of the project pages carry, so it is set a size down */
+@media (min-width: 40.01rem) { h1 { font-size: clamp(2.5rem, 4.5vw, 4.2rem); } }
+.sub { max-width: 34rem; margin-top: 1.35rem; font-size: 1.125rem; line-height: 1.6; color: color-mix(in srgb, var(--fg) 84%, var(--bg)); }
+.actions { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 2rem; }
+.btn { position: relative; display: inline-flex; align-items: stretch; min-height: 47px; padding: 0; border-radius: 3px; background: var(--bg); color: var(--fg); border: 1px solid var(--fg); font-size: 14px; line-height: 1; letter-spacing: .3px; text-decoration: none; box-shadow: 4px 4px 0 -1px var(--bg), 4px 4px 0 0 var(--fg); transition: transform 80ms steps(2), box-shadow 80ms steps(2); }
+.btn > span { display: inline-flex; align-items: center; padding: 0 16px; }
+.btn.solid { background: var(--fg); color: var(--bg); }
+.btn.solid .arrow { padding: 0 14px; background: var(--accent); color: #f2f2f2; border-left: 1px solid var(--bg); font-size: 18px; }
+.btn.ghost::before { content: ""; align-self: center; width: .45rem; height: .45rem; margin-left: 15px; background: var(--px-live); }
+.btn.ghost > span { padding-left: 10px; }
+.btn:hover, .btn:focus-visible { transform: translate(3px, 3px); box-shadow: 1px 1px 0 -1px var(--bg), 1px 1px 0 0 var(--fg); }
+.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
+@media (prefers-color-scheme: light) { .btn.solid .arrow { background: #f2f2f2; color: #0f0f0f; } }
+
+/* Centerpiece: the neuron. A dithered SVG still without script; the live splat canvas replaces it. */
+.mneme { position: relative; grid-column: 8 / -1; justify-self: center; width: 100%; height: min(58vh, 33rem); display: grid; place-items: center; touch-action: pan-y; cursor: grab; }
+.mneme.held { cursor: grabbing; }
+.mneme svg, .mneme canvas { grid-area: 1 / 1; height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; }
+.mneme svg { display: block; shape-rendering: crispEdges; fill: var(--c1); }
+.mneme canvas { display: none; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+.mneme.splat-on canvas { display: block; }
+.mneme.splat-on svg { display: none; }
+
+/* Six of the eleven libraries: hairline-framed cells, as the project row on the home page. */
+.gets { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair); }
+.gets li { padding: 1.1rem; border-left: 1px solid var(--hair); }
+.gets li:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+.gets li:nth-child(n+4) { border-top: 1px solid var(--hair); }
+.gets .name { display: block; font-family: var(--display); font-weight: 300; font-size: 1.3rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+.gets .what { display: block; margin-top: .35rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+
+/* Sections: a lettered label in the first three columns, the matter in the rest. */
+.sec { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding: 2.4rem 0; border-top: 1px solid var(--hair); scroll-margin-top: 1rem; }
+.sec > h2 { grid-column: 1 / span 3; padding-right: 1rem; color: var(--muted); }
+.sec > .body { grid-column: 4 / -1; min-width: 0; }
+.lead { font-family: var(--display); font-weight: 300; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; max-width: 26ch; }
+.body p { max-width: 40rem; }
+.body p + p, .lead + p, .body pre + p, .body p + pre, .body pre + pre { margin-top: 1rem; }
+.body .note { color: var(--muted); font-size: .875rem; }
+.body a { text-underline-offset: .25em; }
+code, pre { font-family: var(--mono); font-size: .86em; }
+code { padding: .1em .35em; background: var(--wash); border-radius: 2px; }
+pre { padding: 1rem 1.1rem; border: 1px solid var(--hair); background: var(--wash); border-radius: 3px; overflow-x: auto; line-height: 1.7; tab-size: 2; }
+pre code { padding: 0; background: none; font-size: 1em; }
+.steps { counter-reset: s; display: grid; gap: 0; max-width: 44rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: baseline; padding: .7rem 0; border-top: 1px solid var(--hair); }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps li::before { content: counter(s); font-family: var(--display); font-weight: 300; font-size: 1.3rem; line-height: 1; color: var(--muted); }
+.claims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--hair); max-width: 48rem; margin-top: 1.4rem; }
+.claims > div { padding: 1.1rem; }
+.claims > div + div { border-left: 1px solid var(--hair); }
+.claims h3 { margin-bottom: .6rem; color: var(--muted); font-size: 12px; }
+.claims li { padding: .18rem 0; }
+.claims .no li { color: var(--muted); }
+.claims .no li::before { content: "\00d7\00a0\00a0"; }
+.claims + p { margin-top: 1.2rem; }
+.claims .yes li::before { content: "\2192\00a0\00a0"; color: var(--px-live); }
+/* Rules: a plain hairline list. */
+.rules { max-width: 40rem; margin-top: 1rem; }
+.rules li { padding: .5rem 0; border-top: 1px solid var(--hair); }
+.rules li:first-child { border-top: 0; }
+.body .rules + p, .body .lead + .rules { margin-top: 1.2rem; }
+.body .tbl + .actions, .body .claims + p.note { margin-top: 1.4rem; }
+/* Facts: hairline tables. */
+.tbl { max-width: 48rem; overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td { padding: .6rem 1rem .6rem 0; text-align: left; vertical-align: baseline; border-top: 1px solid var(--hair); font-weight: 400; }
+.tbl tr:first-child th, .tbl tr:first-child td { border-top: 0; }
+.tbl thead th { color: var(--muted); padding-top: 0; }
+.tbl tbody th { white-space: nowrap; }
+.tbl td { color: var(--muted); }
+.tbl.wide tbody th { white-space: normal; width: 34%; }
+.tbl.wide td { font-size: .875rem; }
+.body .tbl + p, .body p + .tbl, .body pre + .tbl { margin-top: 1.4rem; }
+.foot { position: relative; z-index: 1; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--hair); color: var(--muted); }
+.foot a { text-decoration: none; }
+.foot a:hover, .foot a:focus-visible { color: var(--fg); text-decoration: underline; text-underline-offset: .3em; }
+
+@media (max-width: 60rem) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; padding-top: .75rem; min-height: 0; }
+  .mneme { order: -1; height: min(34vh, 18rem); }
+  .copy { padding-right: 0; }
+  .gets { grid-template-columns: minmax(0, 1fr); }
+  .gets li, .gets li:nth-child(3n+1) { border-left: 0; padding-left: 0; padding-right: 0; border-top: 1px solid var(--hair); }
+  .gets li:first-child { border-top: 0; }
+  .sec { display: block; padding: 1.8rem 0; }
+  .sec > h2 { margin-bottom: .9rem; }
+  .guides { background-size: calc(100% / 4) 100%; }
+  body::before { background: radial-gradient(ellipse 70% 28% at 50% 20%, rgb(255 255 255 / 11%), transparent 70%); }
+  .glyphs { -webkit-mask-image: radial-gradient(ellipse 60% 24% at 50% 20%, #000 0%, transparent 72%); mask-image: radial-gradient(ellipse 60% 24% at 50% 20%, #000 0%, transparent 72%); }
+}
+@media (max-width: 40rem) {
+  .shell { width: calc(100% - 2.25rem); }
+  h1 { font-size: clamp(2.1rem, 10.8vw, 3.8rem); }
+  .sub { font-size: 1.03rem; }
+  .actions { gap: .9rem; }
+  .btn { flex: 1 1 auto; justify-content: center; }
+  .btn.solid > span:first-child { flex: 1; justify-content: center; }
+  .claims { grid-template-columns: minmax(0, 1fr); }
+  .claims > div + div { border-left: 0; border-top: 1px solid var(--hair); }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } html { scroll-behavior: auto; } }
+@media (forced-colors: active) { .guides, .glyphs { display: none; } .btn { border: 1px solid ButtonText; } .mneme svg { fill: CanvasText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="guides" aria-hidden="true"></div>
+<div class="glyphs" aria-hidden="true"></div>
+<div class="shell">
+  <header class="top cap">
+    <a href="/" aria-label="Onix Research"><svg class="logo" viewBox="44 41 373 367" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M227 41h6v1h1v6h-7zM172 61h6v6h-6zM283 61h6v6h-6v7h-6v-7h6zM179 67h6v7h-6zM203 67h5v7h-6v-6h1zM253 67h6v7h-6zM221 79h6v6h6v-6h6v6h6v6h-6v7h6v6h-6v6h6v6h-6v-6h-6v6h-6v-6h-6v6h-6v18h-6v-5h-7v5h-4v1h-1v-1h-1v-5h-6v5h1v1h5v5h6v-4h1v-1h5v5h8v18h-13v6h-7v-24h-6v-5h-5v6h5v1h1v22h-1v1h-27v-3h1v-1h1v1h2v-3h3v-4h1v-1h1v-1h6v-6h-5v-5h-1v-1h-5v-12h-6v-6h-6v-6h-5v-5h4v-1h1v-5h3v1h3v5h-4v-1h-2v2h1v1h-1v3h5v1h1v5h6v6h11v6h4v1h1v-1h2v-6h-6v-6h-6v-12h5v6h1v6h6v6h5v-19h-5v-12h5v5h1v1h5v12h6v6h7v-6h6v-6h-6v-6h6v-6h-6v-7h6v-5h1v-1h5zM179 80h6v6h5v1h1v5h-6v-6h-6zM202 80h6v11h-6zM252 80h7v11h-7v7h6v6h-6v6h6v6h6v-12h12v6h-6v19h7v-12h1v-1h5v-5h1v-1h5v1h1v5h-7v13h6v-1h6v-5h1v-1h5v6h-6v13h-6v6h-6v6h6v5h1v1h4v2h3v4h-27v-24h7v-6h-7v5h-5v24h-6v-5h-1v-1h-13v-18h7v-5h1v-1h5v-5h-6v5h-6v-18h6v-6h-6v-6h6v-6h-6v-7h6zM221 85v6h6v-6zM233 85v6h6v-6zM99 85h1v1h5v7h-7v-7h1zM290 85h6v6h-6v6h-6v-5h1v-1h5zM355 85h1v1h1v-1h5v8h-7zM270 86h6v12h-6zM136 88h6v6h6v6h-6v-6h-6zM320 88h5v5h1v1h-7v6h-6v6h-6v-5h1v-1h5v-5h1v-1h5v-5h1zM215 91v7h6v6h6v6h6v-6h-5v-1h-1v-5h-1v-1h-5v-6zM227 91v7h6v6h6v-6h-5v-1h-1v-6zM202 98h6v6h-5v-1h-1zM149 100h5v6h-6v-5h1zM215 104v6h6v-6zM301 107h6v4h-1v-1h-4v2h5v2h1v1h-1v2h-1v3h-3v-1h-1v-2h-1zM203 110h5v6h-5zM116 111h6v6h6v6h-6v-6h-6zM339 111h6v5h-1v1h-5v6h-7v6h-6v-6h6v-1h1v-5h6zM252 116v6h6v-6zM196 123v6h6v-6zM220 122h21v36h-21zM258 123v6h6v-6zM129 123h5v1h1v5h6v6h-6v-6h-6zM264 129v5h-6v6h7v-5h5v-6zM277 129v6h6v-6zM323 129h2v1h1v5h-2v1h-4v5h-6v6h5v1h1v4h5v-6h6v1h1v4h-1v1h-6v6h-6v-5h-5v6h-6v6h6v6h4v1h2v-6h19v-1h-1v-3h6v-1h1v-5h5v6h-5v5h-7v5h-6v5h-1v1h-5v5h19v-5h6v5h6v-5h1v-1h6v-1h6v-5h7v5h-7v6h-6v1h-7v6h-6v-6h-6v6h-6v6h-7v6h-6v3h1v1h1v-1h1v2h1v2h-6v-1h-1v-6h3v-6h-6v7h-22v-37h4v-6h-5v-2h-1v-4h6v-6h6v-6h6v-5h6v-6h3zM109 130h6v6h6v6h6v2h7v1h1v4h-1v1h-5v-4h-2v2h-5v-1h-1v-5h-6v-6h-6zM346 130h6v5h-4v1h-1v-1h-1zM283 135v6h6v-6zM141 136h6v5h-6zM339 136h6v5h-6v6h-6v-6h6zM179 141v1h-1v4h1v1h6v-6zM277 141v6h6v-6zM148 141h5v6h6v6h-4v1h-1v4h1v1h-5v-2h-1v-4h-3v-2h-2v-3h3v-6h1zM148 147v2h1v4h5v-2h-1v-4zM308 147v6h6v-6zM86 148h5v6h-5zM363 148h6v6h-6zM162 149h4v4h-4v-1h1v-1h-1zM136 150h5v3h4v3h1v1h1v3h-5v-3h-1v-1h-5zM302 153v6h6v-6zM92 154h6v6h4v1h2v5h-6v-6h-6zM357 154h5v6h-5zM109 156h6v5h-6zM154 160h5v6h4v36h-22v-1h-1v-5h-5v-7h5v-6h-5v-5h-6v-6h-7v-5h-6v-6h5v1h1v4h19v6h6v-11h3v2h4zM65 163h6v6h6v6h-6v-6h-6zM390 163h6v6h-6v6h-6v-6h6zM302 165v6h6v-6zM153 166v6h5v-1h1v-5zM208 165h8v37h-21v-24h1v-1h6v-6h5v-1h1zM220 165h21v37h-21zM245 165h7v5h1v1h6v6h6v1h1v24h-21zM167 170h23v1h1v5h-1v1h-5v6h-7v6h-5v5h-6zM270 170h23v24h-5v-5h-5v-6h-6v-1h-1v-5h-6zM308 171v6h6v-6zM135 172v6h6v-6zM147 172v5h6v-5zM320 172v5h-6v6h6v-5h6v-6zM85 172h6v5h7v1h5v5h-12v-6h-1v1h-4v-1h-1zM142 177v1h-1v1h-1v4h7v-5h-1v-1zM109 178h6v5h19v6h-5v1h-1v6h6v5h4v2h-1v5h-7v-1h1v-2h3v-3h-1v-1h-5v-5h-6v-7h-7v-6h-6v6h-6v-5h1v-1h5zM320 183v6h6v-6zM189 184h3v18h-18v-3h4v-1h2v-5h5v-5h4zM269 184h3v4h4v5h5v5h3v1h3v3h-18zM326 189v6h6v-6zM383 189h5v6h-6v-5h1zM72 190h6v6h-5v-1h-1zM84 191h6v5h-6zM370 191h6v5h-6v6h-13v-5h1v-1h12zM91 196h6v1h6v5h-2v1h-4v-1h-6zM109 197h6v5h13v6h-13v-5h-6zM345 197h6v6h-6v5h-13v-6h1v-1h5v1h7zM141 206h22v36h-22zM171 206h21v36h-21zM195 206h21v36h-21zM220 206h21v36h-21zM245 206h21v36h-21zM269 206h21v36h-21zM298 206h21v36h-21zM91 208h4v1h1v5h5v6h-5v-6h-6v6h5v1h1v5h5v5h1v1h5v-6h-5v-6h5v-6h-5v-6h5v6h5v6h-5v6h5v6h-5v6h-5v-6h-6v5h-1v1h-5v-6h-6v6h-6v-6h6v-6h-6v-6h6v-6h-6v-5h6v5h6v-5h1zM352 208h5v1h1v5h6v-6h5v1h1v5h5v6h-5v6h5v1h1v5h6v5h-1v1h-5v-6h-6v5h-1v1h-5v-6h-6v2h-1v4h-5v-6h-4v-6h4v-6h-4v-6h4zM376 208h5v1h1v5h-6zM115 213h21v23h-21zM324 213h21v23h-21zM352 214v6h6v-6zM364 214v6h6v-6zM44 219h7v8h-7zM84 220v6h6v-6zM358 220v6h6v-6zM409 219h8v8h-8zM376 220h6v6h-6zM90 226v6h6v-6zM352 226v6h6v-6zM364 226v6h6v-6zM115 241h13v6h6v-3h-3v-3h6v5h1v1h-4v6h6v-6h23v36h3v1h25v22h-1v1h-5v6h5v-5h1v-1h5v-24h6v1h1v5h13v18h-1v1h-7v5h-6v6h7v-6h5v1h1v17h1v-1h5v6h-6v-5h-7v6h-5v-1h-1v-5h-6v12h-5v5h-6v-5h5v-24h-5v11h-7v6h-5v-6h5v-5h1v-6h6v-6h-6v1h-1v5h-11v5h-6v6h-6v-6h6v-5h6v-12h5v-1h1v-5h5v-6h-6v-2h-1v-3h-4v-4h-1v1h-2v-1h-1v-3h-4v-4h-1v-2h-6v6h6v1h1v4h-6v6h6v-5h4v5h3v4h-3v-4h-4v6h-6v6h-6v6h-6v6h-6v6h-6v6h-6v-6h6v-6h6v-5h1v-1h5v-5h1v-1h5v-6h-6v-1h-6v-6h6v1h6v-6h5v-5h-5v-6h5v-6h-5v-1h-1v-1h1v-1h-1v-3h-6v6h6v3h1v2h-1v1h-5v1h-1v3h1v1h-1v1h-5v-1h-13v4h-6v-5h6v-5h7v-5h3v-1h3v-5h5v-6h-6v6h-12v-1h-7v6h-5v-1h-1v-5h-6v6h-6v-1h-6v5h-6v-5h6v-6h6v1h6v-6h6v6h6v-5h6v-1h1v-5h6v-6h-6v-3h-7v6h-6v-7h4v1h2zM323 241h6v3h-2v1h-1v2h7v-6h12v3h6v1h1v5h-7v-6h-6v3h-6v1h-1v5h-6v6h7v-6h6v5h6v6h6v-6h6v6h7v-1h4v1h1v5h6v6h-6v-6h-6v1h-6v-6h-6v6h-6v-6h-13v1h-6v5h6v6h6v5h-12v1h-6v-5h-6v6h-6v5h5v1h1v5h5v-1h1v-1h5v7h-5v1h-6v-6h-6v-6h-6v-5h-4v-36h15v-1h2v1h5v6h6v-6h-3zM97 243h5v1h1v5h-1v1h-12v5h-6v-5h6v-6h7zM358 244h12v6h6v6h-6v-6h-13v-4h1zM174 246h18v18h-2v-3h-5v-5h-5v-1h-1v-5h-5zM195 246h21v37h-8v-5h-2v-1h-4v-5h-1v-2h-6zM220 246h21v37h-21zM245 246h21v24h-6v2h-1v2h-1v3h-1v1h-5v5h-7zM269 246h18v4h-6v6h-5v5h-5v3h-2zM73 250h5v6h-6v-5h1zM383 250h5v6h-6v-5h1zM128 253v6h6v-6zM167 254h6v6h6v6h6v6h5v1h1v5h-1v1h-23zM288 254h5v25h-23v-7h6v-6h6v-5h1v-1h5zM320 259v6h6v-6zM314 265v6h6v5h6v-6h-6v-5zM71 270h7v5h-1v1h-6v6h-6v-6h6v-1h1v-1h-1zM134 271v4h1v1h1v1h4v-6zM308 271v6h6v-6zM384 270h6v5h-1v1h-5zM302 277v6h6v-6zM390 276h6v5h-1v1h-5zM339 281h6v5h6v5h-6v-5h-6zM259 283h6v24h5v-23h25v-1h2v3h-3v3h-4v4h-1v2h-6v6h6v6h6v12h6v5h5v1h1v5h-6v-6h-6v-5h-12v11h6v6h-6v-6h-6v-11h-7v18h6v6h-11v-1h-1v-11h-6v6h-6v6h6v5h-6v6h-6v-6h6v-5h-6v-6h6v-6h-6v-18h6v-5h-7v-19h13v-5h1zM98 285h6v5h-6zM357 285h6v6h6v6h-6v-6h-6zM109 286h6v5h-6zM220 289h21v37h-21zM297 289h5v5h5v1h1v1h-1v2h1v2h5v1h1v5h5v6h-5v-6h-7v-6h-6v-4h1v-2h-3v1h-3v-3h1zM92 290h5v6h-5zM147 294v6h6v-6zM128 299h6v1h1v5h-7v1h-5v-1h-1v-5h6zM326 299h6v1h7v6h6v6h6v5h-1v1h-4v-1h-1v-5h-6v-6h-7v-1h-6zM179 301v6h6v-6zM277 301v6h6v-6zM116 306h6v5h-1v1h-5v5h-7v-3h1v-2h6zM259 307v1h-1v5h6v-6zM270 307v6h7v-6zM196 308v5h6v-5zM191 313v1h-1v5h6v-6zM252 313v6h6v-6zM264 313v6h6v-6zM277 313v6h6v-6zM320 312h6v6h-6zM196 319v5h1v1h5v-6zM258 319v6h5v-1h1v-5zM326 319h6v5h-6zM254 324v1h-2v6h6v-6h-1v-1zM202 325v6h6v-1h1v-5zM333 324h5v5h1v1h5v1h1v5h-6v-6h-7v-5h1zM116 330h6v1h1v5h-7zM227 330h6v6h-6v7h6v5h6v-5h-5v-1h-1v-5h1v-1h5v-6h6v6h-6v7h6v5h-6v6h6v6h-6v6h-6v-5h1v-1h5v-6h-6v6h-6v6h-6v-6h-6v-5h1v-1h5v-6h-6v6h-6v-6h6v-5h-6v-6h6v6h6v5h6v-5h-5v-1h-1v-5h1v-1h5zM155 336h6v6h-6zM301 336h6v6h6v5h-1v1h-5v-6h-6zM149 342h5v6h-5v-1h-1v-4h1zM202 343h6v5h-6zM227 348v6h6v-6zM142 348h6v5h-6v6h-6v-6h6zM271 348h6v12h-5v-1h-1zM285 348h5v6h6v6h-6v-6h-6v-5h1zM313 348h6v5h6v6h-6v-6h-6zM173 349h5v6h-5v5h-1v1h-5v-1h-1v-5h7zM98 353h7v7h-7zM221 354v6h6v-6zM355 353h7v7h-7zM187 354h1v1h3v5h-6v6h-6v-5h4v-1h2v-5h2zM203 354h5v12h-6v-11h1zM253 354h5v1h1v11h-6v-2h-1v-9h1zM278 371h5v6h6v6h-6v-6h-6v-5h1zM178 373h6v6h-6v6h-6v-6h6zM202 373h6v6h-6zM253 373h6v6h-6zM227 401h7v6h-1v1h-6z"/></svg><span>Onix Research</span></a>
+    <a class="r" href="https://github.com/OnixResearch/mneme-core">View on GitHub&nbsp;→</a>
+  </header>
+  <main id="main" style="display:contents">
+    <section class="hero" aria-labelledby="hero">
+      <div class="copy">
+        <span class="kicker cap">Mneme Core · 0.1.0</span>
+        <h1 id="hero">A typed memory engine with an independently checked decision kernel.</h1>
+        <p class="sub">Mneme Core is the standalone Rust library workspace for Mneme's typed memory engine. It contains eleven libraries and the kernel's preserved Lean proof sources; it does not contain an application binary.</p>
+        <div class="actions">
+          <a class="btn solid cap" href="https://github.com/OnixResearch/mneme-core"><span>View on GitHub</span><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn ghost cap" href="#crates"><span>The workspace</span></a>
+        </div>
+      </div>
+      <div class="mneme" aria-hidden="true">
+        <svg viewBox="0 0 80 80" focusable="false"><path d="M25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM40 20h1v1h-1zM41 20h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM37 21h1v1h-1zM39 21h1v1h-1zM40 21h1v1h-1zM41 21h1v1h-1zM42 21h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM36 22h1v1h-1zM39 22h1v1h-1zM40 22h1v1h-1zM41 22h1v1h-1zM42 22h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM39 23h1v1h-1zM40 23h1v1h-1zM41 23h1v1h-1zM42 23h1v1h-1zM43 23h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM35 24h1v1h-1zM40 24h1v1h-1zM41 24h1v1h-1zM42 24h1v1h-1zM43 24h1v1h-1zM44 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM39 25h1v1h-1zM40 25h1v1h-1zM41 25h1v1h-1zM42 25h1v1h-1zM43 25h1v1h-1zM44 25h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM37 26h1v1h-1zM38 26h1v1h-1zM39 26h1v1h-1zM40 26h1v1h-1zM41 26h1v1h-1zM42 26h1v1h-1zM43 26h1v1h-1zM44 26h1v1h-1zM45 26h1v1h-1zM46 26h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM38 27h1v1h-1zM39 27h1v1h-1zM40 27h1v1h-1zM43 27h1v1h-1zM44 27h1v1h-1zM45 27h1v1h-1zM46 27h1v1h-1zM47 27h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM37 28h1v1h-1zM38 28h1v1h-1zM39 28h1v1h-1zM40 28h1v1h-1zM41 28h1v1h-1zM42 28h1v1h-1zM43 28h1v1h-1zM44 28h1v1h-1zM45 28h1v1h-1zM46 28h1v1h-1zM47 28h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM36 29h1v1h-1zM37 29h1v1h-1zM38 29h1v1h-1zM40 29h1v1h-1zM41 29h1v1h-1zM42 29h1v1h-1zM43 29h1v1h-1zM44 29h1v1h-1zM45 29h1v1h-1zM46 29h1v1h-1zM47 29h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM37 30h1v1h-1zM43 30h1v1h-1zM44 30h1v1h-1zM45 30h1v1h-1zM46 30h1v1h-1zM9 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM44 31h1v1h-1zM45 31h1v1h-1zM46 31h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM70 33h1v1h-1zM71 33h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM22 34h1v1h-1zM23 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM35 34h1v1h-1zM69 34h1v1h-1zM70 34h1v1h-1zM71 34h1v1h-1zM72 34h1v1h-1zM13 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM35 35h1v1h-1zM36 35h1v1h-1zM69 35h1v1h-1zM70 35h1v1h-1zM71 35h1v1h-1zM72 35h1v1h-1zM73 35h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM23 36h1v1h-1zM24 36h1v1h-1zM25 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM37 36h1v1h-1zM69 36h1v1h-1zM70 36h1v1h-1zM71 36h1v1h-1zM72 36h1v1h-1zM10 37h1v1h-1zM11 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM14 37h1v1h-1zM15 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM18 37h1v1h-1zM24 37h1v1h-1zM25 37h1v1h-1zM26 37h1v1h-1zM27 37h1v1h-1zM28 37h1v1h-1zM29 37h1v1h-1zM30 37h1v1h-1zM31 37h1v1h-1zM32 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM35 37h1v1h-1zM36 37h1v1h-1zM37 37h1v1h-1zM69 37h1v1h-1zM70 37h1v1h-1zM71 37h1v1h-1zM72 37h1v1h-1zM9 38h1v1h-1zM10 38h1v1h-1zM11 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM14 38h1v1h-1zM15 38h1v1h-1zM16 38h1v1h-1zM17 38h1v1h-1zM18 38h1v1h-1zM25 38h1v1h-1zM26 38h1v1h-1zM27 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM30 38h1v1h-1zM31 38h1v1h-1zM32 38h1v1h-1zM33 38h1v1h-1zM34 38h1v1h-1zM35 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1zM55 38h1v1h-1zM56 38h1v1h-1zM57 38h1v1h-1zM58 38h1v1h-1zM69 38h1v1h-1zM70 38h1v1h-1zM9 39h1v1h-1zM10 39h1v1h-1zM11 39h1v1h-1zM12 39h1v1h-1zM13 39h1v1h-1zM14 39h1v1h-1zM15 39h1v1h-1zM17 39h1v1h-1zM18 39h1v1h-1zM24 39h1v1h-1zM25 39h1v1h-1zM26 39h1v1h-1zM27 39h1v1h-1zM28 39h1v1h-1zM29 39h1v1h-1zM30 39h1v1h-1zM31 39h1v1h-1zM32 39h1v1h-1zM33 39h1v1h-1zM34 39h1v1h-1zM35 39h1v1h-1zM36 39h1v1h-1zM37 39h1v1h-1zM38 39h1v1h-1zM39 39h1v1h-1zM52 39h1v1h-1zM53 39h1v1h-1zM54 39h1v1h-1zM55 39h1v1h-1zM56 39h1v1h-1zM57 39h1v1h-1zM58 39h1v1h-1zM59 39h1v1h-1zM60 39h1v1h-1zM68 39h1v1h-1zM69 39h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM11 40h1v1h-1zM12 40h1v1h-1zM13 40h1v1h-1zM14 40h1v1h-1zM15 40h1v1h-1zM16 40h1v1h-1zM17 40h1v1h-1zM18 40h1v1h-1zM21 40h1v1h-1zM22 40h1v1h-1zM23 40h1v1h-1zM24 40h1v1h-1zM25 40h1v1h-1zM26 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM30 40h1v1h-1zM31 40h1v1h-1zM32 40h1v1h-1zM33 40h1v1h-1zM34 40h1v1h-1zM35 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1zM41 40h1v1h-1zM42 40h1v1h-1zM43 40h1v1h-1zM49 40h1v1h-1zM50 40h1v1h-1zM51 40h1v1h-1zM52 40h1v1h-1zM53 40h1v1h-1zM54 40h1v1h-1zM55 40h1v1h-1zM56 40h1v1h-1zM57 40h1v1h-1zM58 40h1v1h-1zM59 40h1v1h-1zM60 40h1v1h-1zM61 40h1v1h-1zM62 40h1v1h-1zM68 40h1v1h-1zM10 41h1v1h-1zM11 41h1v1h-1zM12 41h1v1h-1zM13 41h1v1h-1zM14 41h1v1h-1zM15 41h1v1h-1zM16 41h1v1h-1zM17 41h1v1h-1zM18 41h1v1h-1zM19 41h1v1h-1zM20 41h1v1h-1zM21 41h1v1h-1zM22 41h1v1h-1zM23 41h1v1h-1zM24 41h1v1h-1zM25 41h1v1h-1zM26 41h1v1h-1zM27 41h1v1h-1zM28 41h1v1h-1zM29 41h1v1h-1zM30 41h1v1h-1zM31 41h1v1h-1zM32 41h1v1h-1zM33 41h1v1h-1zM34 41h1v1h-1zM35 41h1v1h-1zM36 41h1v1h-1zM37 41h1v1h-1zM38 41h1v1h-1zM39 41h1v1h-1zM40 41h1v1h-1zM41 41h1v1h-1zM42 41h1v1h-1zM43 41h1v1h-1zM44 41h1v1h-1zM45 41h1v1h-1zM46 41h1v1h-1zM47 41h1v1h-1zM48 41h1v1h-1zM49 41h1v1h-1zM50 41h1v1h-1zM51 41h1v1h-1zM52 41h1v1h-1zM53 41h1v1h-1zM54 41h1v1h-1zM55 41h1v1h-1zM56 41h1v1h-1zM57 41h1v1h-1zM58 41h1v1h-1zM59 41h1v1h-1zM60 41h1v1h-1zM61 41h1v1h-1zM62 41h1v1h-1zM63 41h1v1h-1zM64 41h1v1h-1zM65 41h1v1h-1zM67 41h1v1h-1zM68 41h1v1h-1zM71 41h1v1h-1zM15 42h1v1h-1zM16 42h1v1h-1zM17 42h1v1h-1zM18 42h1v1h-1zM19 42h1v1h-1zM20 42h1v1h-1zM21 42h1v1h-1zM22 42h1v1h-1zM23 42h1v1h-1zM24 42h1v1h-1zM25 42h1v1h-1zM26 42h1v1h-1zM27 42h1v1h-1zM28 42h1v1h-1zM29 42h1v1h-1zM30 42h1v1h-1zM31 42h1v1h-1zM32 42h1v1h-1zM33 42h1v1h-1zM34 42h1v1h-1zM35 42h1v1h-1zM36 42h1v1h-1zM37 42h1v1h-1zM38 42h1v1h-1zM39 42h1v1h-1zM40 42h1v1h-1zM41 42h1v1h-1zM42 42h1v1h-1zM43 42h1v1h-1zM44 42h1v1h-1zM45 42h1v1h-1zM46 42h1v1h-1zM47 42h1v1h-1zM48 42h1v1h-1zM49 42h1v1h-1zM50 42h1v1h-1zM51 42h1v1h-1zM52 42h1v1h-1zM53 42h1v1h-1zM54 42h1v1h-1zM55 42h1v1h-1zM56 42h1v1h-1zM57 42h1v1h-1zM58 42h1v1h-1zM59 42h1v1h-1zM60 42h1v1h-1zM61 42h1v1h-1zM62 42h1v1h-1zM63 42h1v1h-1zM64 42h1v1h-1zM65 42h1v1h-1zM66 42h1v1h-1zM67 42h1v1h-1zM70 42h1v1h-1zM71 42h1v1h-1zM72 42h1v1h-1zM73 42h1v1h-1zM16 43h1v1h-1zM17 43h1v1h-1zM18 43h1v1h-1zM19 43h1v1h-1zM20 43h1v1h-1zM21 43h1v1h-1zM22 43h1v1h-1zM23 43h1v1h-1zM24 43h1v1h-1zM25 43h1v1h-1zM26 43h1v1h-1zM27 43h1v1h-1zM28 43h1v1h-1zM29 43h1v1h-1zM30 43h1v1h-1zM31 43h1v1h-1zM32 43h1v1h-1zM33 43h1v1h-1zM34 43h1v1h-1zM35 43h1v1h-1zM36 43h1v1h-1zM37 43h1v1h-1zM38 43h1v1h-1zM39 43h1v1h-1zM40 43h1v1h-1zM41 43h1v1h-1zM42 43h1v1h-1zM43 43h1v1h-1zM44 43h1v1h-1zM45 43h1v1h-1zM46 43h1v1h-1zM47 43h1v1h-1zM48 43h1v1h-1zM49 43h1v1h-1zM50 43h1v1h-1zM51 43h1v1h-1zM52 43h1v1h-1zM53 43h1v1h-1zM59 43h1v1h-1zM60 43h1v1h-1zM61 43h1v1h-1zM62 43h1v1h-1zM63 43h1v1h-1zM64 43h1v1h-1zM65 43h1v1h-1zM66 43h1v1h-1zM67 43h1v1h-1zM68 43h1v1h-1zM69 43h1v1h-1zM70 43h1v1h-1zM71 43h1v1h-1zM72 43h1v1h-1zM73 43h1v1h-1zM74 43h1v1h-1zM17 44h1v1h-1zM18 44h1v1h-1zM19 44h1v1h-1zM20 44h1v1h-1zM21 44h1v1h-1zM22 44h1v1h-1zM26 44h1v1h-1zM27 44h1v1h-1zM28 44h1v1h-1zM29 44h1v1h-1zM30 44h1v1h-1zM31 44h1v1h-1zM32 44h1v1h-1zM33 44h1v1h-1zM34 44h1v1h-1zM35 44h1v1h-1zM36 44h1v1h-1zM40 44h1v1h-1zM41 44h1v1h-1zM42 44h1v1h-1zM43 44h1v1h-1zM44 44h1v1h-1zM45 44h1v1h-1zM46 44h1v1h-1zM47 44h1v1h-1zM48 44h1v1h-1zM49 44h1v1h-1zM50 44h1v1h-1zM51 44h1v1h-1zM61 44h1v1h-1zM62 44h1v1h-1zM63 44h1v1h-1zM64 44h1v1h-1zM65 44h1v1h-1zM66 44h1v1h-1zM67 44h1v1h-1zM68 44h1v1h-1zM69 44h1v1h-1zM70 44h1v1h-1zM71 44h1v1h-1zM72 44h1v1h-1zM73 44h1v1h-1zM74 44h1v1h-1zM17 45h1v1h-1zM18 45h1v1h-1zM19 45h1v1h-1zM27 45h1v1h-1zM28 45h1v1h-1zM29 45h1v1h-1zM30 45h1v1h-1zM31 45h1v1h-1zM32 45h1v1h-1zM33 45h1v1h-1zM34 45h1v1h-1zM35 45h1v1h-1zM43 45h1v1h-1zM44 45h1v1h-1zM45 45h1v1h-1zM46 45h1v1h-1zM47 45h1v1h-1zM48 45h1v1h-1zM64 45h1v1h-1zM65 45h1v1h-1zM66 45h1v1h-1zM67 45h1v1h-1zM68 45h1v1h-1zM70 45h1v1h-1zM71 45h1v1h-1zM72 45h1v1h-1zM73 45h1v1h-1zM16 46h1v1h-1zM17 46h1v1h-1zM18 46h1v1h-1zM19 46h1v1h-1zM27 46h1v1h-1zM28 46h1v1h-1zM29 46h1v1h-1zM30 46h1v1h-1zM31 46h1v1h-1zM32 46h1v1h-1zM33 46h1v1h-1zM34 46h1v1h-1zM67 46h1v1h-1zM68 46h1v1h-1zM71 46h1v1h-1zM72 46h1v1h-1zM16 47h1v1h-1zM17 47h1v1h-1zM18 47h1v1h-1zM27 47h1v1h-1zM28 47h1v1h-1zM29 47h1v1h-1zM30 47h1v1h-1zM31 47h1v1h-1zM68 47h1v1h-1zM69 47h1v1h-1zM15 48h1v1h-1zM16 48h1v1h-1zM17 48h1v1h-1zM26 48h1v1h-1zM27 48h1v1h-1zM28 48h1v1h-1zM29 48h1v1h-1zM30 48h1v1h-1zM69 48h1v1h-1zM70 48h1v1h-1zM12 49h1v1h-1zM13 49h1v1h-1zM14 49h1v1h-1zM15 49h1v1h-1zM16 49h1v1h-1zM17 49h1v1h-1zM26 49h1v1h-1zM27 49h1v1h-1zM28 49h1v1h-1zM29 49h1v1h-1zM30 49h1v1h-1zM70 49h1v1h-1zM71 49h1v1h-1zM12 50h1v1h-1zM13 50h1v1h-1zM14 50h1v1h-1zM15 50h1v1h-1zM16 50h1v1h-1zM17 50h1v1h-1zM26 50h1v1h-1zM27 50h1v1h-1zM28 50h1v1h-1zM29 50h1v1h-1zM71 50h1v1h-1zM72 50h1v1h-1zM73 50h1v1h-1zM12 51h1v1h-1zM13 51h1v1h-1zM14 51h1v1h-1zM15 51h1v1h-1zM16 51h1v1h-1zM17 51h1v1h-1zM18 51h1v1h-1zM25 51h1v1h-1zM26 51h1v1h-1zM27 51h1v1h-1zM28 51h1v1h-1zM29 51h1v1h-1zM71 51h1v1h-1zM72 51h1v1h-1zM73 51h1v1h-1zM74 51h1v1h-1zM14 52h1v1h-1zM15 52h1v1h-1zM16 52h1v1h-1zM17 52h1v1h-1zM18 52h1v1h-1zM19 52h1v1h-1zM23 52h1v1h-1zM24 52h1v1h-1zM25 52h1v1h-1zM26 52h1v1h-1zM27 52h1v1h-1zM28 52h1v1h-1zM71 52h1v1h-1zM72 52h1v1h-1zM73 52h1v1h-1zM74 52h1v1h-1zM14 53h1v1h-1zM15 53h1v1h-1zM16 53h1v1h-1zM17 53h1v1h-1zM18 53h1v1h-1zM19 53h1v1h-1zM22 53h1v1h-1zM23 53h1v1h-1zM24 53h1v1h-1zM25 53h1v1h-1zM26 53h1v1h-1zM27 53h1v1h-1zM28 53h1v1h-1zM71 53h1v1h-1zM72 53h1v1h-1zM73 53h1v1h-1zM74 53h1v1h-1zM8 54h1v1h-1zM14 54h1v1h-1zM15 54h1v1h-1zM16 54h1v1h-1zM17 54h1v1h-1zM18 54h1v1h-1zM19 54h1v1h-1zM20 54h1v1h-1zM21 54h1v1h-1zM22 54h1v1h-1zM23 54h1v1h-1zM24 54h1v1h-1zM25 54h1v1h-1zM26 54h1v1h-1zM72 54h1v1h-1zM73 54h1v1h-1zM74 54h1v1h-1zM14 55h1v1h-1zM15 55h1v1h-1zM16 55h1v1h-1zM17 55h1v1h-1zM18 55h1v1h-1zM19 55h1v1h-1zM20 55h1v1h-1zM21 55h1v1h-1zM22 55h1v1h-1zM23 55h1v1h-1zM24 55h1v1h-1zM25 55h1v1h-1zM14 56h1v1h-1zM15 56h1v1h-1zM16 56h1v1h-1zM17 56h1v1h-1zM18 56h1v1h-1zM19 56h1v1h-1zM20 56h1v1h-1zM21 56h1v1h-1zM22 56h1v1h-1zM23 56h1v1h-1zM14 57h1v1h-1zM15 57h1v1h-1zM16 57h1v1h-1zM17 57h1v1h-1zM18 57h1v1h-1zM19 57h1v1h-1zM20 57h1v1h-1zM21 57h1v1h-1zM22 57h1v1h-1zM14 58h1v1h-1zM15 58h1v1h-1zM16 58h1v1h-1zM17 58h1v1h-1zM18 58h1v1h-1zM19 58h1v1h-1zM20 58h1v1h-1zM21 58h1v1h-1zM15 59h1v1h-1zM16 59h1v1h-1zM17 59h1v1h-1zM18 59h1v1h-1zM19 59h1v1h-1zM20 59h1v1h-1zM15 60h1v1h-1zM16 60h1v1h-1zM17 60h1v1h-1zM18 60h1v1h-1zM19 60h1v1h-1zM15 61h1v1h-1zM16 61h1v1h-1zM17 61h1v1h-1zM18 61h1v1h-1zM19 61h1v1h-1zM16 62h1v1h-1zM17 62h1v1h-1zM18 62h1v1h-1zM15 63h1v1h-1z"/></svg>
+        <canvas width="160" height="160"></canvas>
+      </div>
+    </section>
+
+    <ul class="gets" aria-label="Six of the eleven libraries">
+      <li><span class="name">mneme-kernel</span><span class="what">Small decision functions for bounded arithmetic, identity, scope isolation, publication, cleanup, and related policy; its Rust source is translated and checked by the Lean gate.</span></li>
+      <li><span class="name">mneme-store</span><span class="what">Durable workspace history, SQLite ledger, immutable source blobs, and publication and recovery operations.</span></li>
+      <li><span class="name">mneme-memory</span><span class="what">Attributed evidence, assertion lifecycle, support, and bounded explanations over stored snapshots.</span></li>
+      <li><span class="name">mneme-retention</span><span class="what">Scoped retention barriers, dependency-aware withdrawal, and accountable cleanup.</span></li>
+      <li><span class="name">mneme-recall</span><span class="what">Scoped lexical, structured, and local-vector recall. Semantic ranking stays exact.</span></li>
+      <li><span class="name">mneme-consolidation</span><span class="what">Evidence-preserving proposal generation and resumable workspace jobs.</span></li>
+    </ul>
+
+    <section class="sec" id="crates" aria-labelledby="crates-h">
+      <h2 class="cap" id="crates-h">The rest of the workspace</h2>
+      <div class="body">
+        <div class="tbl wide">
+          <table><thead><tr><th class="cap" scope="col">Crate</th><th class="cap" scope="col">Role</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>mneme-core</code></th><td>Shared domain types, identifiers, typed records, transport encodings, and schema/version handling</td></tr>
+              <tr><th scope="row"><code>mneme-doc</code></th><td>Source-first AsciiDoc and Markdown handling, bounded includes, images, and safe previews</td></tr>
+              <tr><th scope="row"><code>mneme-datalog</code></th><td>Bounded, explainable relational projections over committed snapshots</td></tr>
+              <tr><th scope="row"><code>mneme-prolog</code></th><td>Optional bounded Prolog capability contracts and isolated engine execution</td></tr>
+              <tr><th scope="row"><code>mneme-api</code></th><td>Transport-neutral local memory commands and queries</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Stored records use the canonical binary Preserves profile. The registry does not silently rewrite stored records: a migration produces a new immutable revision whose predecessor is the input revision.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="kernel-h">
+      <h2 class="cap" id="kernel-h">The checked kernel</h2>
+      <div class="body">
+        <p class="lead">The kernel proof owner is this repository: <code>crates/mneme-kernel</code> and <code>proofs/kernel</code> are kept together.</p>
+        <p>Consumers should pin one exact <code>mneme-core</code> revision and run that revision's <code>scripts/verify-kernel-proofs.mjs</code>.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="dev-h">
+      <h2 class="cap" id="dev-h">Development</h2>
+      <div class="body">
+        <p>The source can be cloned without authentication. The Cargo library workspace itself uses only local crates and crates.io dependencies.</p>
+<pre><code>nix develop</code></pre>
+        <p class="note">The pinned Nix environment still fetches private OnixResearch verification tooling, so those Nix commands require authorized SSH access.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="status-h">
+      <h2 class="cap" id="status-h">Status and licensing</h2>
+      <div class="body">
+        <p>This repository is publicly readable. No <code>LICENSE</code> or <code>NOTICE</code> file existed at the cited source commit, and this extraction adds neither. Public visibility does not add a license grant.</p>
+        <p class="note">Mneme Core is a core-only history filtered from the Mneme source repository.</p>
+      </div>
+    </section>
+
+    <footer class="foot cap">
+      <a href="/">← Onix Research</a>
+      <a href="https://github.com/OnixResearch/mneme-core">github.com/OnixResearch/mneme-core</a>
+    </footer>
+  </main>
+</div>
+<script>
+(function () {
+  var box = document.querySelector('.mneme'), cv = box && box.querySelector('canvas');
+  if (!cv || !cv.getContext) return;
+  var cx = cv.getContext('2d'); if (!cx) return;
+  var W = 160, H = 160, LV = 5, P = [], VB = [], CI = [], S, VBf, anim = null, seed = 20261120, i, k, o;
+  function R() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  function sm(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+  // a splat: x, y (down), z (toward the viewer), three numbers that depend on its kind, radius, kind, intro order; then its
+  // base value and which of the page's colours it takes. Kind 0 is lit by its outward normal (the three numbers). Kind 1
+  // lights itself, and the first number says how far it runs to the highlight. Kind 2 is a translucent mark, and the first
+  // number is its opacity. Kind 4 is a mote.
+  function add(x, y, z, nx, ny, nz, s, t, l, v, c) { P.push(x, y, z, nx, ny, nz, s, t, l); VB.push(v); CI.push(c || 0); return VB.length - 1; }
+  function ball(bx, by, bz, r, n, v, l, c) {        // a lit sphere
+    for (var q = 0; q < n; q++) { var u1 = R() * 6.2832, u2 = R() * 2 - 1, sq = Math.sqrt(1 - u2 * u2), nx = sq * Math.cos(u1), nz = sq * Math.sin(u1); add(bx + r * nx, by + r * u2, bz + r * nz, nx, u2, nz, .017, 0, l, v, c); }
+  }
+  function rod(a, b, r0, r1, na, nr, v, l, c) {     // a lit tube from a to b, tapering from r0 to r1; returns the index of its first splat
+    var first = VB.length, dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], len = Math.hypot(dx, dy, dz) || 1; dx /= len; dy /= len; dz /= len;
+    var hx = Math.abs(dy) < .9 ? 0 : 1, hy = Math.abs(dy) < .9 ? 1 : 0, ex = dy * 0 - dz * hy, ey = dz * hx - dx * 0, ez = dx * hy - dy * hx, em = Math.hypot(ex, ey, ez); ex /= em; ey /= em; ez /= em;
+    var fx = dy * ez - dz * ey, fy = dz * ex - dx * ez, fz = dx * ey - dy * ex;
+    for (var q = 0; q < na; q++) for (var w = 0; w < nr; w++) {
+      var t = (q + R() * .7) / na, an = (w + R() * .6) / nr * 6.2832, cs = Math.cos(an), sn = Math.sin(an), nx = ex * cs + fx * sn, ny = ey * cs + fy * sn, nz = ez * cs + fz * sn, r = r0 + (r1 - r0) * t;
+      add(a[0] + dx * len * t + r * nx, a[1] + dy * len * t + r * ny, a[2] + dz * len * t + r * nz, nx, ny, nz, Math.max(.0085, Math.min(.017, r * .6)), 0, l, v, c);
+    }
+    return first;
+  }
+  function spark(l, c) { var g = add(0, 0, 0, .4, 0, 0, .045, 2, l, 1, c); add(0, 0, 0, 1, 0, 0, .024, 1, l, 1, c); return g; }   // a glow and its core; returns the glow's index
+  function put(g, x, y, z, a) { var q = g * 9; S[q] = S[q + 9] = x; S[q + 1] = S[q + 10] = y; S[q + 2] = S[q + 11] = z; S[q + 3] = .4 * a; VBf[g + 1] = a; }   // move a spark
+  // ---- procedural scene: a neuron, for the name: Mneme is memory. A cell body with five dendrites that fork three times,
+  // and one long axon that ends in a few terminals. Signals run in along the dendrites to the cell body, and out along the
+  // axon, each a whole number of times a loop. The tree is grown once at load from fixed numbers. ----
+  var CH = [], PU = [], SOMA = [-.16, 0, 0], c, j;
+  ball(SOMA[0], SOMA[1], SOMA[2], .15, 300, .95, 0);
+  function grow(p, d, len, depth, chain) {          // one limb, then two thinner ones from its end
+    var e = [p[0] + d[0] * len, p[1] + d[1] * len, p[2] + d[2] * len], r0 = .03 - depth * .006, me = chain.concat([e]);
+    rod(p, e, r0, r0 - .005, Math.round(len / .028), depth < 2 ? 7 : 5, .78 - depth * .08, .15 + depth * .15);
+    if (depth === 3) { ball(e[0], e[1], e[2], .022, 16, .9, .7); CH.push(me); return; }
+    for (var b = 0; b < 2; b++) {
+      var n = [d[0] + (R() - .5) * 1.3, d[1] + (R() - .5) * 1.3, d[2] + (R() - .5) * 1.3], m = Math.hypot(n[0], n[1], n[2]);
+      grow(e, [n[0] / m, n[1] / m, n[2] / m], len * .74, depth + 1, me);
+    }
+  }
+  var DIR = [[-.8, -.6, .1], [-.95, .25, -.2], [-.3, -.9, -.3], [-.35, .85, .35], [.2, -.75, .6]];
+  for (c = 0; c < 5; c++) { var dm = Math.hypot(DIR[c][0], DIR[c][1], DIR[c][2]), dd = [DIR[c][0] / dm, DIR[c][1] / dm, DIR[c][2] / dm]; grow([SOMA[0] + dd[0] * .13, SOMA[1] + dd[1] * .13, SOMA[2] + dd[2] * .13], dd, .2, 0, [[SOMA[0] + dd[0] * .13, SOMA[1] + dd[1] * .13, SOMA[2] + dd[2] * .13]]); }
+  var AX = [[SOMA[0] + .13, .02, 0], [.2, .1, .06], [.5, .02, -.05], [.74, .12, .02]], NIN = 5;
+  for (j = 0; j < 3; j++) rod(AX[j], AX[j + 1], .03, .03, 12, 7, .82, .3 + j * .15);
+  for (j = 0; j < 3; j++) { var te = [.9, .12 + (j - 1) * .2, (j - 1) * .12]; rod(AX[3], te, .016, .012, 7, 5, .7, .8); ball(te[0], te[1], te[2], .035, 36, .95, .9); }
+  var PICK = []; for (c = 0; c < NIN; c++) PICK.push(CH[c * 8 + c].slice().reverse());   // one tip of each dendrite, read from tip to cell body
+  PICK.push(AX.concat([[.9, .12, 0]]));
+  for (c = 0; c < PICK.length; c++) PU.push(spark(1));
+  anim = function (s) {
+    for (var c = 0; c < PICK.length; c++) {
+      var path = PICK[c], u = (c === NIN ? 4 : 3 + (c % 3)) * s + c * .19; u -= Math.floor(u);
+      var seg = u * (path.length - 1), a = Math.min(path.length - 2, Math.floor(seg)), e = seg - a, A = path[a], Bq = path[a + 1];
+      put(PU[c], A[0] + (Bq[0] - A[0]) * e, A[1] + (Bq[1] - A[1]) * e, A[2] + (Bq[2] - A[2]) * e, Math.min(1, u / .08, (1 - u) / .08));
+    }
+  };
+  var NB = VB.length;
+  for (i = 0; i < 36; i++) add((R() * 2 - 1) * .95, R(), (R() * 2 - 1) * .6, .3 + R() * .45, 0, 0, .008 + R() * .004, 4, 1 + (i % 2), 1, 0);   // motes; y is a phase
+  var N = VB.length, OFF = new Float32Array(N * 4);
+  S = new Float32Array(P); VBf = new Float32Array(VB);
+  for (i = 0; i < N; i++) {                         // where each splat drifts in from, and when
+    var a1 = R() * 6.2832, a2 = R() * 2 - 1, ro = .25 + R() * .5, sq2 = Math.sqrt(1 - a2 * a2);
+    OFF[i * 4] = ro * sq2 * Math.cos(a1); OFF[i * 4 + 1] = ro * a2 - .2; OFF[i * 4 + 2] = ro * sq2 * Math.sin(a1);
+    OFF[i * 4 + 3] = Math.min(1, S[i * 9 + 8] * .8 + R() * .2);
+  }
+  var CR = new Float32Array(W * H), CG = new Float32Array(W * H), CB = new Float32Array(W * H), CA = new Float32Array(W * H),
+      QX = new Float32Array(N * 8), dep = new Float32Array(N), ord = new Uint32Array(N),
+      img = cx.createImageData(W, H), px = img.data, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5],
+      VG = new Float32Array(W * H), light = false, Dc = 4.2, SCL = H / 2 * 0.98;
+  for (i = 0; i < W * H; i++) { var vx = i % W + .5, vy = (i / W | 0) + .5; VG[i] = sm(0, 14, Math.min(vx, W - vx)) * sm(0, 14, Math.min(vy, H - vy)); }
+  function theme() { light = matchMedia('(prefers-color-scheme: light)').matches; }
+  // Each splat is projected, then the splats are sorted far to near and alpha-blended as round Gaussians into a 160 x 160
+  // buffer, so near things cover far ones. Lit splats have their normals turned with the scene and met with a fixed light
+  // from the upper left. Coverage and value are each ordered-dithered (five steps of alpha, eight of value), so the scene
+  // keeps its colour on either theme's field. p < 1 is the load intro; s in [0, 1) is the place in the loop.
+  function render(yaw, pitch, p, s, fr) {
+    var cY = Math.cos(yaw), sY = Math.sin(yaw), cP = Math.cos(pitch), sP = Math.sin(pitch), fade = sm(0, .3, p), back = sm(.75, 1, p), n = 0, q,
+        T = light ? [.75, .14, .36] : [1, .4, .6], HL = light ? [.97, .62, .74] : [1, .9, .93], DK = [.42, .04, .16], T2 = T, HL2 = HL;
+    if (anim) anim(s, fr);
+    for (i = 0; i < N; i++) {
+      o = i * 9; var x = S[o], y = S[o + 1], z = S[o + 2], v = VBf[i], t = S[o + 7], al = .92, r, g, b, Tc = CI[i] ? T2 : T, Hc = CI[i] ? HL2 : HL;
+      if (t === 0) {
+        var n1x = S[o + 3] * cY + S[o + 5] * sY, n1z = -S[o + 3] * sY + S[o + 5] * cY, n2y = S[o + 4] * cP - n1z * sP, n2z = S[o + 4] * sP + n1z * cP,
+            df = Math.max(0, -.45 * n1x - .55 * n2y + .7 * n2z), hl = .6 * Math.pow(Math.min(1, Math.max(0, -.24 * n1x - .3 * n2y + .92 * n2z)), 30);
+        v = Math.min(1, v * (.22 + .9 * df));
+        r = Tc[0] * v * (1 - hl) + Hc[0] * hl; g = Tc[1] * v * (1 - hl) + Hc[1] * hl; b = Tc[2] * v * (1 - hl) + Hc[2] * hl;
+      } else if (t === 1) {                         // on a light field a bright core is drawn dark instead
+        var e1 = S[o + 3], Ec = light ? DK : Hc; r = Tc[0] * v * (1 - e1) + Ec[0] * e1; g = Tc[1] * v * (1 - e1) + Ec[1] * e1; b = Tc[2] * v * (1 - e1) + Ec[2] * e1; al *= Math.min(1, v * 4);
+      } else if (t === 2) { al = S[o + 3]; r = Tc[0] * v; g = Tc[1] * v; b = Tc[2] * v; }
+      else {                                        // a mote drifts and wraps; a whole number of laps a loop
+        var u = y + S[o + 8] * s; u -= Math.floor(u); y = (.95 - 1.9 * u); al = S[o + 3] * Math.min(1, u / .12, (1 - u) / .2) * back; r = Tc[0]; g = Tc[1]; b = Tc[2];
+      }
+      if (t < 4 && p < 1) { var d = 1 - sm(0, 1, (p - .4 * OFF[i * 4 + 3]) / .6); x += OFF[i * 4] * d; y += OFF[i * 4 + 1] * d; z += OFF[i * 4 + 2] * d; al *= (1 - .9 * d) * fade; }
+      var x1 = x * cY + z * sY, z1 = -x * sY + z * cY, y2 = y * cP - z1 * sP, z2 = y * sP + z1 * cP, f = Dc / (Dc - z2);
+      if (f <= 0 || al < .02) continue;
+      q = n * 8; QX[q] = W / 2 - 4 + x1 * SCL * f; QX[q + 1] = H / 2 + y2 * SCL * f; QX[q + 2] = Math.max(.4, S[o + 6] * SCL * f); QX[q + 3] = al; QX[q + 4] = r; QX[q + 5] = g; QX[q + 6] = b;
+      dep[n] = z2; ord[n] = n; n++;
+    }
+    var view = ord.subarray(0, n); view.sort(function (a, b) { return dep[a] - dep[b]; });
+    CR.fill(0); CG.fill(0); CB.fill(0); CA.fill(0);
+    for (k = 0; k < n; k++) {
+      q = view[k] * 8; var ux = QX[q], uy = QX[q + 1], sig = QX[q + 2], rad = Math.ceil(sig * 2.5), inv = -.5 / (sig * sig), a0 = QX[q + 3], c0 = QX[q + 4], c1 = QX[q + 5], c2 = QX[q + 6];
+      var x0 = Math.max(0, Math.floor(ux - rad)), xe = Math.min(W - 1, Math.ceil(ux + rad)), y0 = Math.max(0, Math.floor(uy - rad)), ye = Math.min(H - 1, Math.ceil(uy + rad));
+      for (var yv = y0; yv <= ye; yv++) {
+        var dy = yv + .5 - uy;
+        for (var xv = x0; xv <= xe; xv++) {
+          var dx = xv + .5 - ux, w = a0 * Math.exp((dx * dx + dy * dy) * inv); if (w < .02) continue;
+          var j = yv * W + xv, iw = 1 - w; CR[j] = CR[j] * iw + c0 * w; CG[j] = CG[j] * iw + c1 * w; CB[j] = CB[j] * iw + c2 * w; CA[j] += (1 - CA[j]) * w;
+        }
+      }
+    }
+    for (var yq = 0; yq < H; yq++) for (var xq = 0; xq < W; xq++) {
+      var e = yq * W + xq, A = CA[e]; o = e * 4;
+      if (A < .02) { px[o + 3] = 0; continue; }
+      var av = Math.min(1, A * 1.15) * VG[e] * (LV - 1), lv = Math.floor(av);
+      if (av - lv > (B[(yq & 3) * 4 + (xq & 3)] + .5) / 16) lv++;
+      var cr = CR[e] / A, cg = CG[e] / A, cb = CB[e] / A, m = Math.max(cr, cg, cb, .001), mv = Math.min(1, m) * 7, ml = Math.floor(mv);
+      if (mv - ml > (B[((yq + 2) & 3) * 4 + ((xq + 1) & 3)] + .5) / 16) ml++;
+      var sc = ml / 7 / m * 255;
+      px[o] = cr * sc; px[o + 1] = cg * sc; px[o + 2] = cb * sc; px[o + 3] = Math.min(lv, LV - 1) / (LV - 1) * 255;
+    }
+    cx.putImageData(img, 0, 0);
+  }
+  // ---- animation: the splats drift in from a loose cloud; the cell settles from its body outward. Then it turns from
+  // side to side once every 24 s while signals run in along the dendrites and out along the axon. Frames step at 8 fps;
+  // the clock runs only while the canvas is on screen and the tab is visible. Dragging turns it by hand. Reduced motion:
+  // the formed scene, still. ----
+  var rm = matchMedia('(prefers-reduced-motion: reduce)'), seen = true, held = false, timer = 0, FPS = 8, LOOP = 24, NF = LOOP * FPS, NI = 30, RAMP = 16,
+      PITCH = -0.15, REST = 0.1, SWAY = 0.65, t = 0, lastT = 0, G = -1, dyaw = 0, dpitch = 0, lx = 0, ly = 0;
+  function draw(g) {
+    if (g < NI) { render(REST + dyaw, PITCH + dpitch, g / NI, 0, g); return; }
+    var f = g - NI; f = f < RAMP ? f * f / (2 * RAMP) : f - RAMP / 2;
+    var s = (f % NF) / NF;
+    render(REST + SWAY * Math.sin(6.2832 * s) + dyaw, PITCH + dpitch, 1, s, Math.floor(f) % NF);
+  }
+  function still() { theme(); render(REST + dyaw, PITCH + dpitch, 1, 0, 0); }
+  function tick() {
+    timer = 0;
+    if (rm.matches || !seen || held || document.hidden) { lastT = 0; return; }
+    var now = performance.now(); if (lastT) t += Math.min(now - lastT, 250); lastT = now;
+    var g = Math.floor(t * FPS / 1000);
+    if (g !== G) { G = g; draw(g); }
+    timer = setTimeout(tick, 1000 / FPS / 2);
+  }
+  function go() { if (!timer) timer = setTimeout(tick, 0); }
+  window.__mneme = { fps: FPS, intro: NI, ramp: RAMP, loop: NF, splats: N, rest: REST, pitch: PITCH, draw: draw, render: render, theme: theme };
+  theme();
+  box.className += ' splat-on';
+  if (rm.matches) still(); else { G = 0; draw(0); go(); }
+  var chg = function () { theme(); if (rm.matches) { clearTimeout(timer); timer = 0; still(); } else { G = -1; go(); } };
+  matchMedia('(prefers-color-scheme: light)').addEventListener && matchMedia('(prefers-color-scheme: light)').addEventListener('change', chg);
+  rm.addEventListener && rm.addEventListener('change', chg);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) go(); }).observe(box);
+  if (window.PointerEvent) {
+    box.addEventListener('pointerdown', function (e) { held = true; lx = e.clientX; ly = e.clientY; box.classList.add('held'); try { box.setPointerCapture(e.pointerId); } catch (x) {} });
+    box.addEventListener('pointermove', function (e) {
+      if (!held) return;
+      dyaw += (e.clientX - lx) * .008; dpitch = Math.max(-1, Math.min(1, dpitch - (e.clientY - ly) * .006)); lx = e.clientX; ly = e.clientY;
+      if (rm.matches) still(); else draw(Math.max(G, NI));
+    });
+    var up = function () { if (!held) return; held = false; box.classList.remove('held'); if (!rm.matches) { if (G < NI) t = NI * 1000 / FPS; go(); } };
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  }
+})();
+</script>
+</body>
+</html>
