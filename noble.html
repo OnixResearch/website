@@ -79,6 +79,8 @@ a { color: inherit; }
 .copy { grid-column: 1 / span 7; padding-right: 1.5rem; }
 .kicker { display: block; margin-bottom: 1.1rem; color: var(--muted); }
 h1 { font-family: var(--display); font-weight: 300; font-size: clamp(2.9rem, 5.6vw, 5.2rem); line-height: .98; letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
+/* a longer statement than the other pages carry, so it is set a size down */
+@media (min-width: 40.01rem) { h1 { font-size: clamp(2.5rem, 4.5vw, 4.2rem); } }
 .sub { max-width: 34rem; margin-top: 1.35rem; font-size: 1.125rem; line-height: 1.6; color: color-mix(in srgb, var(--fg) 84%, var(--bg)); }
 .actions { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 2rem; }
 .btn { position: relative; display: inline-flex; align-items: stretch; min-height: 47px; padding: 0; border-radius: 3px; background: var(--bg); color: var(--fg); border: 1px solid var(--fg); font-size: 14px; line-height: 1; letter-spacing: .3px; text-decoration: none; box-shadow: 4px 4px 0 -1px var(--bg), 4px 4px 0 0 var(--fg); transition: transform 80ms steps(2), box-shadow 80ms steps(2); }
