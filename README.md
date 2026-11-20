@@ -15,7 +15,7 @@ Source for [onixresearch.com](https://onixresearch.com), the Onix Research landi
   - Terrane: a block of crust bounded by a fault, its rock layers stepping down where the fault crosses, in green.
   - Aspen: an aspen with a pale trunk and a crown of about a thousand leaves that quake, in gold with pale bark.
   - nix-redox: the nix-redox mark (`site/assets/favicon.svg` in that repository), built: two arrows passing each other as tubes, pale gray and red, with light running along each.
-  - ChaosControl: the Lorenz attractor, integrated once at load from fixed numbers, with four points running the same path, in indigo.
+  - ChaosControl: a cut emerald, a round brilliant whose flat facets catch a fixed light in turn as it goes round, in emerald green.
   - Mneme: a neuron with forking dendrites and one axon, signals running in and out, in rose. Its copy and links are for the public `mneme-core` repository.
   - Animus: a flame without a wick, made of three nested translucent shells that waver, in white.
 - `_worker.js`: generated. It embeds `index.html` and every project page, serves them at `/` and at each page's path (`/cairn`, `/kiln` and so on, with or without `.html`), and redirects `www` to the apex.
