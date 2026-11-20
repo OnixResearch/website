@@ -1,0 +1,5 @@
+# local rollbacks and deploy scratch
+*.bak
+deploy*.txt
+deploy*.js
+.env*
