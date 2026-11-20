@@ -21,7 +21,7 @@
 /* The Terrane project page. Same language as index.html and the other project pages (neutral gray field, Oswald Light
    uppercase, Mona Sans labels, gray viewport frame, 12-column guides, hairline frames). Its centrepiece is a terrane,
    for the name: a block of crust bounded by a fault, its layers of rock stepping down where the fault crosses them. It
-   is drawn as a pixel Gaussian splat in green, which is the only colour on the page. */
+   is drawn as a pixel Gaussian splat in indigo, which is the only colour on the page. */
 :root {
   --accent: #4a4a4a;
   --bg: #0b0b0b;
@@ -29,7 +29,7 @@
   --frame: #5c5c5c;
   --muted: #a8a8a8;
   --px-live: #c4c4c4;
-  --c1: #2ed17a;            /* the block in the still fallback (the live splat carries its own copy) */
+  --c1: #8080ff;            /* the block in the still fallback (the live splat carries its own copy) */
   --hair: rgba(242, 242, 242, .18);
   --wash: rgb(242 242 242 / 5%);
   --display: Oswald, "Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif;
@@ -38,7 +38,7 @@
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
-  :root { --bg: #f2f2f2; --fg: #0f0f0f; --muted: #4d4d4d; --frame: #1a1a1a; --accent: #0f0f0f; --px-live: #9a9a9a; --c1: #0a8042; --hair: rgba(0, 0, 0, .28); --wash: rgb(0 0 0 / 5%); color-scheme: light; }
+  :root { --bg: #f2f2f2; --fg: #0f0f0f; --muted: #4d4d4d; --frame: #1a1a1a; --accent: #0f0f0f; --px-live: #9a9a9a; --c1: #3833c7; --hair: rgba(0, 0, 0, .28); --wash: rgb(0 0 0 / 5%); color-scheme: light; }
 }
 
 * { box-sizing: border-box; }
@@ -355,7 +355,7 @@ fn main() {
   // keeps its colour on either theme's field. p < 1 is the load intro; s in [0, 1) is the place in the loop.
   function render(yaw, pitch, p, s, fr) {
     var cY = Math.cos(yaw), sY = Math.sin(yaw), cP = Math.cos(pitch), sP = Math.sin(pitch), fade = sm(0, .3, p), back = sm(.75, 1, p), n = 0, q,
-        T = light ? [.04, .5, .26] : [.18, .82, .48], HL = light ? [.5, .85, .62] : [.86, 1, .9], DK = [.02, .26, .12], T2 = T, HL2 = HL;
+        T = light ? [.22, .2, .78] : [.5, .5, 1], HL = light ? [.6, .6, .98] : [.9, .9, 1], DK = [.1, .08, .42], T2 = T, HL2 = HL;
     if (anim) anim(s, fr);
     for (i = 0; i < N; i++) {
       o = i * 9; var x = S[o], y = S[o + 1], z = S[o + 2], v = VBf[i], t = S[o + 7], al = .92, r, g, b, Tc = CI[i] ? T2 : T, Hc = CI[i] ? HL2 : HL;

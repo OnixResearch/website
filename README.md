@@ -12,7 +12,7 @@ Source for [onixresearch.com](https://onixresearch.com), the Onix Research landi
 - `valence.html`, `choregraph.html`, `terrane.html`, `aspen.html`, `nix-redox.html`, `chaoscontrol.html`, `mneme.html`, `animus.html`: eight more project pages, served at the matching paths and linked from the home page. They share one layout and one inline splat engine (the sorted, alpha-blended renderer from `noble.html`, generalised: lit, self-lit, translucent and mote splats, two colours, and a per-scene animation hook), and differ in their scene and copy. Each scene is procedural and loops exactly in 24 s at 8 fps, with the same intro, pause, reduced-motion and no-JavaScript behaviour as the other project pages. Copy comes from each repository's README.
   - Valence: a molecule: one atom making four bonds, each carrying the pair of electrons it shares, in fuchsia.
   - Choregraph: a directed graph of twelve nodes in five ranks, with pulses passing down it rank after rank, in aqua.
-  - Terrane: a block of crust bounded by a fault, its rock layers stepping down where the fault crosses, in green.
+  - Terrane: a block of crust bounded by a fault, its rock layers stepping down where the fault crosses, in indigo.
   - Aspen: an aspen grove of seven trees, each a pale trunk with a crown of leaves that quake, in gold with pale bark.
   - nix-redox: the nix-redox mark (`site/assets/favicon.svg` in that repository), built: two arrows passing each other as tubes, pale gray and red, with light running along each.
   - ChaosControl: a cut emerald, a round brilliant whose flat facets catch a fixed light in turn as it goes round, in emerald green.
