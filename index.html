@@ -171,10 +171,14 @@ html.in-orbit .orbit { border-color: var(--frame); }
 .orbit .o-ui { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden; }
 .orbit.on .o-ui { opacity: 1; visibility: visible; transition: opacity .4s steps(4, end); }
 .orbit .o-ui a, .orbit .o-ui button { pointer-events: auto; }
+.o-top, .o-close, .o-zoom, .o-read, .o-keys { z-index: 300; }
 .o-top { position: absolute; left: 2rem; top: 1.5rem; display: flex; gap: .7rem; color: var(--muted); }
 .o-top b { font-weight: inherit; color: var(--fg); }
 .o-close { position: absolute; right: 2rem; top: 1.05rem; display: inline-flex; align-items: center; gap: .6rem; min-height: 38px; padding: 0 .8rem; border: 1px solid var(--hair); border-radius: 3px; background: var(--bg); color: var(--fg); cursor: pointer; }
-.o-close:hover, .o-close:focus-visible { background: var(--fg); color: var(--bg); }
+.o-close:hover, .o-close:focus-visible, .o-zoom button:hover, .o-zoom button:focus-visible { background: var(--fg); color: var(--bg); }
+.o-zoom { position: absolute; right: 2rem; top: 4.4rem; display: grid; gap: 6px; }
+.o-zoom button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid var(--hair); border-radius: 3px; background: var(--bg); color: var(--fg); font-size: 15px; letter-spacing: 0; cursor: pointer; }
+.o-zoom button:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 .o-close:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 .o-read { position: absolute; left: 2rem; bottom: 2rem; width: min(25rem, 100% - 4rem); }
 .o-idx { display: flex; align-items: center; gap: .6rem; color: var(--muted); }
@@ -186,20 +190,22 @@ html.in-orbit .orbit { border-color: var(--frame); }
 .o-keys { position: absolute; right: 2rem; bottom: 2rem; color: var(--muted); }
 .planets a { position: absolute; left: 0; top: 0; width: 0; height: 0; text-decoration: none; outline: none; }
 .planets .hit { position: absolute; left: calc(-1 * var(--r)); top: calc(-1 * var(--rh, var(--r))); width: calc(2 * var(--r)); height: calc(2 * var(--rh, var(--r))); }
-.planets .lab { position: absolute; left: calc(var(--r) + 3px); top: -10px; padding: 0 6px; font-size: 11px; line-height: 20px; white-space: nowrap; background: var(--bg); color: var(--muted); }
+.planets .lab { position: absolute; left: calc(var(--r) + 3px); top: -10px; padding: 0 6px; font-size: 11px; line-height: 20px; white-space: nowrap; color: var(--muted); text-shadow: 1px 0 0 var(--bg), -1px 0 0 var(--bg), 0 1px 0 var(--bg), 0 -1px 0 var(--bg), 1px 1px 0 var(--bg), -1px -1px 0 var(--bg), 1px -1px 0 var(--bg), -1px 1px 0 var(--bg); }
 .planets a.l .lab { left: auto; right: calc(var(--r) + 3px); }
 .planets a.far .lab { color: color-mix(in srgb, var(--muted) 62%, var(--bg)); }
 .planets a.h .lab { opacity: 0; pointer-events: none; }
-.planets a.sel .lab { background: var(--fg); color: var(--bg); opacity: 1; }
+.planets a.sel .lab { background: var(--fg); color: var(--bg); opacity: 1; text-shadow: none; }
 .planets a:focus-visible .lab { outline: 2px solid var(--fg); outline-offset: 2px; }
 @media (max-width: 60rem) {
   .o-top { left: 1.1rem; top: 1.25rem; }
   .o-close { right: 1.1rem; top: .8rem; }
+  .o-zoom { right: 1.1rem; top: 3.9rem; }
   .o-read { left: 1.1rem; bottom: 1.3rem; width: calc(100% - 2.2rem); }
   .o-name { font-size: clamp(2.1rem, 11vw, 3.2rem); }
   .o-keys { display: none; }
 }
 @media (hover: none) { .o-keys { display: none; } }
+@media (hover: none) and (max-width: 60rem) { .o-zoom { display: none; } }
 @media (prefers-reduced-motion: reduce) { .door .enter span::before { animation: none; } .orbit.on .o-ui { transition: none; } }
 @media (forced-colors: active) { .o-close { border-color: ButtonText; } }
 </style>
@@ -254,6 +260,7 @@ html.in-orbit .orbit { border-color: var(--frame); }
   <div class="o-ui">
     <p class="o-top cap"><b>Onix Research</b><span aria-hidden="true">/</span><span>Projects</span></p>
     <button class="o-close cap" type="button">Back <span aria-hidden="true">✕</span></button>
+    <div class="o-zoom"><button class="cap" type="button" data-z="in" aria-label="Zoom in">+</button><button class="cap" type="button" data-z="out" aria-label="Zoom out">−</button></div>
     <ul class="planets"></ul>
     <div class="o-read">
       <p class="o-idx cap"></p>
@@ -261,7 +268,7 @@ html.in-orbit .orbit { border-color: var(--frame); }
       <p class="o-what"></p>
       <a class="btn solid cap o-open" href="/cairn"><span>Open project</span><span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <p class="o-keys cap" aria-hidden="true">← → Select &nbsp;·&nbsp; ↵ Open &nbsp;·&nbsp; Esc Back &nbsp;·&nbsp; Drag to turn</p>
+    <p class="o-keys cap" aria-hidden="true">← → Select &nbsp;·&nbsp; ↵ Open &nbsp;·&nbsp; Esc Back &nbsp;·&nbsp; Drag to turn &nbsp;·&nbsp; Scroll to zoom</p>
   </div>
 </dialog>
 <script>
@@ -472,9 +479,10 @@ html.in-orbit .orbit { border-color: var(--frame); }
 // ---- through the door: every project in orbit around the door's light ----
 // Clicking the door floods the page with its light (a dithered iris from the doorway), the light draws back into the Onix mark,
 // and the projects swing out onto three orbits around it. It is a diagram of a solar system, not a picture of one: dotted orbits,
-// two axes, and each project as its own page's splat in miniature (ICON, generated from the pages' dithered stills). Same language
+// two axes, and each project as its own page's splat in miniature (ICON, quartered from each page's settled render). Same language
 // as the door: a low-resolution buffer, ordered dither to five grays, stepped frames (12 fps here, so the menu answers quickly).
-// Grayscale except the selected project, which takes its page's colours. Each one is a real link laid over the canvas. Arrow keys select, Enter opens, Esc or Back returns; drag turns the system.
+// Grayscale except the selected project, which takes its page's colours. Each one is a real link laid over the canvas. Arrow keys select, Enter opens, Esc or Back returns; drag turns the
+// system; the wheel, a pinch, + and - zoom. The project under the pointer (or chosen by key or tap) turns on its upright axis.
 // The open state is a history entry (#projects), so the browser's Back closes it and returning from a project lands here.
 // Reduced motion: no fly-through and a still system. Without JavaScript the door is not a button and the list below is the way in.
 (function () {
@@ -487,24 +495,24 @@ html.in-orbit .orbit { border-color: var(--frame); }
   var COL = { '/cairn': ['d13946', 'a3152b'], '/octet': ['ff850f', 'c25400'], '/kiln': ['fc3d21', 'd9300f', 'ffc23d', 'e9a51c'], '/lattice': ['33d1ff', '007899'], '/mantle': ['9e6bff', '5c33bf'],
     '/noble': ['1a5cf2', '0047ab'], '/valence': ['e04dff', '8f1ab3'], '/choregraph': ['2ee6bf', '00806b'], '/terrane': ['8080ff', '3833c7'], '/aspen': ['ffcc33', 'b88000', 'ede8d6', '6b665c'],
     '/nix-redox': ['fc3d21', 'db2b12', 'e6e6e6', '333333'], '/chaoscontrol': ['14db8f', '058052'], '/mneme': ['ff6699', 'bf245c'], '/animus': ['dbe0ed', '666b7a'] };
-  var N0 = Math.round(N * .215), N1 = Math.round(N * .36), CNT = [N0, N1, N - N0 - N1], RR = [.46, .74, 1], PER = [64, 104, 156],
-      ICON = { '/cairn': [31, 33, 'm1zzd1zzg13z01311z31101x33311v1033311111w222121v1333221112t31212110111s1211111101t11202x3332222211201p1333322111111q133332111101s111111b1v10101122321p122121222111101o333323221101021o313232111c1p1111131101b1t1w132222220101011101l323232222110101111i1a33332223221211111101j2121222211101b1h10101011112131101b11a10111b101110101011k101d11111b1f101d10101d10111l1n10101010101f1c'], '/octet': [28, 30, 'c3432v23420122g1233f21q2f1l11c202u1101013o1b1441b43s343b21a1q122e1i21h1c101f14441b13p3444441a42h1e344444443021o3444444442q1444444442r244444442h2b143d444442i1c44d2444k1b13332c12p2a242p103101b2a1n10432y21r1f2r2f3201n3y44r1d144t11a221q1zz01n'], '/kiln': [29, 25, 'i6b206p144444444444444443i34444444444444444443h33333333333333333332h223232323322433232311g13232223332323232321h32333233334433323332h13222223222432222321h222232333433323322311h2232333444433332321h22333349999994323231i3232349999999332321h22333389999999433231h12322499999999232221h223333999999994333311h3233399999999433231d6b33332399999999424331606d61323239999999923331e6060133233999999994332316h3232399999999333321f6012333399999999423326c606b111118999999911111c6d6d889999997f6j66888888666p666666666666606e'], '/lattice': [29, 29, 'h21c1442j2f441b1444a21e3431c2442011012103441d4441c13413441c4442d144234212b4443c143a144c1444443a1442103302b3443b14440101a11a4443a101443c14113441a1034444d12h4443b144441o24421341444a2g34101a2442044011a443f4441b13310331a11444f444g244301a243b1e443a21034441g344d4442d3443231d4441c3441g444411b344e2210341b144442d11b1d4444c134422g1431a14443e10442f3442b3441233b11442f134d2102442c12c1f331c2442g1441d2442d12h1444d1442h343c2442e222g14441o443d1444p4443d121p3443x2442p'], '/mantle': [30, 32, 'j12222221r13444444444421n3444444444444443k14444444444444444441h1444444444444444444441f144444444444444444444441e444444444444444444444444d34444444444444444444444443b1444444444444444444444444441a3444444444444444444444444442a4444444444444444444444444444014444444444444444444444444444124444444444444444444444444444224444444444444444444444444444224444444444444444444444444444224444444444444444444444444444224444444444444444444444444444224444444444444444444444444444214444444444444444444444444444204444444444444444444444444444a3444444444444444444444444442a1444444444444444444444444441b34444444444444444444444443d444444444444444444444444e144444444444444444444441f1444444444444444444441h14444444444444444441k3444444444444443k1a12444444444421r12222221zzc1k'], '/noble': [31, 36, 'k442f1r14443y24444422v3444444431p1a244444444442q14444444444443o1444444444444443m144444444444444442k2444444444444444444a1g2444444444444444444431g1444444444444444444444h44444444444444444444441f344444444444444444444443f344444444444444444444444f2444444444444444444444441f344444444444444444444442b1c2322b3444444444444442m24444444444444442m44444444444444442l244444444444444442l244444444444444442l244444444444444442l244444444444444441m4444444444444444n4444444444444444n4444444444444444n3444444444444443m144444444444444441k34444444444444444443h144444444444444444444441f444444444444444444444443f444444444444444444444444f244444444444444444444442g2444444444444444444443i12344444444444444421o2222222222f'], '/valence': [29, 29, 'o1222v1244442v444444v4444442m1221c4444442k1344443b444443l34444442a444431l44444444a4442n4444444423443o4444444444442o34444444444441o3444444444444p2344444444442m1a244444444441p244444444442p344444444441n13444444444441i14443444444444444443g1444444442244444444443f244444432b2322a344431d2444444j134444443a1444443l2444444410144441m24444442a122o24444442t14444442u3444441u134441y1l1q'], '/choregraph': [30, 45, 'j134321w444444v24444441u2444444v1444444w134441x1222zb1zze1221k2221h134442i44442h244444h244442h344444h244444g1444442i44443g2444442i1343h1444442j2j144444k1k2344101i2m3443g22443k344441f144441j3444431d1244442j144441f244441j12331a44441a34431431m144444d344442l244444d444444j10244444d444444l144441d344443k1a222e1444442l1j44444g101222j44444h144441i24442d1b244443j13422g244442k444421f44441j244444h221k244444e1p144443d1r34442v1a11044421r1c244442w444444w444444w344443x34441o1h21n'], '/terrane': [31, 28, 'h122y244444222222p1444444444444443m24444444444444444k1344444444444444444j1444444444444444444442g1444444444444444444444443e244444444444444444444444444444424444444444444444444444444444442444444444444444444444444444444244444444444444444444444444444424444444444444444444444444444440444444444444444444444444444444044444444444444444444444444444404444444444444444444444444444420444444444444444444444444444442044444444444444444444444444444203444444444444444444444444444420244444444444444444444444444441024444444444444444444444444443b124444444444444444444444444f234444444444444444444441i24444444444444444441l12444444444444441p2344444444443s1344444443w234443z0221f'], '/aspen': [33, 33, 'o221za244431x244344442w14344443x3324444242u34444444141t344444444442d12l2444444444442a243441d4212b144444444444203344442b134434b4444444444442044444442a1444444114444444444441234444444024444444414444444444440244444443014444444444444444444420444444444a44444444444444444443a2444444441044444444444444444444b44444442a44444444444444444441b44444442a2344444442242444441b344444442b14444443109022999d44444442c1939491a6948999d3444444e99797c799899d4444442e79097c799898e344441e79097c799997e64496f79097c799997f798g99697c799997f797g99097c799999f797g99797c799494f997g99797c7994941e997g99798c899994f997g797e499499a22a1992g998c11899999e1992g792e7942231e991h2f794i99r77i72d'], '/nix-redox': [27, 31, 'a1431v244431t2444441s2444441s244443t2444441s1204444v24442v34441u14443v34441u14443v24442v4444v24443t6994441s8994443r699944442p699990444406n89996024442n79998b34441l69998c14443l89996d34441f6b79998f4444g6779998g24442f8999996h3444f999997i14443e999998j3444e999999k4441d99997l141e677w'], '/chaoscontrol': [32, 28, 'i222244432222q1444444444444441f1f344444444444444443l344444444444444444431h144444444444444444444441f14444444444444444444444441d2444444444444444444444444443b34444444444444444444444444444303444444444444444444444444444444344444444444444444444444444444444344444444444444444444444444444420344444444444444444444444444443a144444444444444444444444444441b1444444444444444444444444441d34444444444444444444444443f244444444444444444444441h1444444444444444444441j14444444444444444441l144444444444444441n1444444444444441p14444444444441n1b144444444441t1444444441v14444441x144441s1e1331zzs1b'], '/mneme': [35, 24, 'h243zd344432za3444443141p22e2444441243p441e4444401442o443e44242343343m243442c44044434444m1322344310342443a142q344443244442o2d2443244444441n243b24342014444444n242a244432a34444443e23431b31b14444334444444444422344444432121e1444444444444444444422344442441d242103444410234432c12443441d43b24421n1311c234c442q13d4441a144s241c44403442s24201a4444441u21c44443zb3443zc244zd121z0'], '/animus': [27, 38, 'i22w1442v3442u1444v34442u44442t244443t4444441s4444443k1e244444441q244444443q4444444442p4444444443p44444444443n144444444444n2444444444441m24444444444441l44444444444442l44444444444443k1444444444444442k434444444444443j2424444444444444f1b24444444444444441i34444444444444442h244444444444444443i44444444444444442i44444444444444l44344444444444343i31244444444444442i2444444444444244b1g444444444444442j2444444444444441j144444444444444l11444444444441n44444444442o1444444441q1244443v321l'] },
+  var N0 = Math.round(N * .215), N1 = Math.round(N * .36), CNT = [N0, N1, N - N0 - N1], RR = [.56, .8, 1.04], PER = 150, SLOT = [0, 5, 9, 2, 4, 7, 11, 13, 1, 3, 6, 8, 10, 12],
+      ICON = { '/cairn': [21, 29, 'j4:2p5>?;p9;64n29>??;4m7==97562l4:;:99:4k59:;=?>??<j;:9889::492i2996222237j26;=<974k8;==>>?>?>;2g5;====>??>;88g3>=?=;:86435i76632223232j23532247:?<2f386:;=:9;==>><f<;=>>>==>??937e5;==;99:;:95235f47765478c2h244443k588:9:9:9:8653355c=;:=;<;;;;;9<:87=4b:9;<;====<;=?=<<>c469:787:8;<=;64532022344843546:988333a3434455223596h2355552a2l244434422q222h'], '/octet': [32, 28, 'f3c2232223202a4l2;523202325332323572k3=:733c2b26635l5??94h540274443g45<?832e5:8b35=?6f520465f2:?5c3<?:2d5d4g663d46;4b595e2p36a29?9e22a245c25e53a9;3f304:=;5b2f33a83h48<<:89322j8h3=>;;97><3k5h7<<:7:??;4j25h49:96==;73k6i55556675h26a33h24;;8742h48a342i788502g57;302042i242a2e34>?4c6774h220243d3::3d9?:23g203=;3d42e496243a2d43=>3o3047652c34383o328?;3e2206n222<?;3f324m2607:742g456m586a2i65q23zc2r'], '/kiln': [23, 25, 'g222445552e5==>>????????????><96306?????????????????????<5????>>>==<><<==;<=<:;:5????;:;:;:;;::;<;9::<75????=;:;:8<<;;>=<;:;:74????=::::::;<:;;;<::;93????=:::;:;<<:<>;;:;<93????=;::9:<;><<<:;<;;63????=9:::;=?ON?=;><;<53????;:9::<OOOONM==:<<82????=::;:?OOOOOO>=<<:72????=;:;<OOOOOOO<<=;;62>???<:;:<OOOOOOO=<;;;70>???=:;<=OOOOOOOM<;:;80>???>:;:=OOOOOOOO=<:;40=???<::<<OOOOOOO>;<<;306???>;::<OOOOOOO<=<<:2a9??>;;:<OOOOOOO<=;<:2aB<?>:::<OOOOOOO=<;;:2b3>>:;;<OOOOOOOK7D2e5<::99JKOOOOOLHDg2dDHMMMLJJEClBCDEFFECBBmBBBBBe'], '/lattice': [31, 31, 'm22z03=:3c2p;>40359643a9?9o<>82b63a3>=:3c46a8;4b39854339<943467503258><22<;73b35b2<<96b2292a896306543332<?723469547326<>;53033b3c6>>932024202205=>:3a2h3;664759;695344685b2i252a4?;=;620303c32h2730558677528;43c2i:::93a43423;942c3c47c89<?622:832344243a;>7a5?>6c54743;?>7020202a2>?9a5>:7c50498:>962a235a4895b5533327:68?==:73a46;:54a3d2b2;;7696=?=4b8<96m5865347==72069652l25:835349?>67?>42n9>83b>?>74;854b23d4a233842b;::502302323<82b6<632a2c8=85d2a3;92b9962a22c69652b23025643b354248995d320235=943j2=??=5d23a<?;4l5==95d20208;:3m2553c3302302v7:742y8874z4752z02m'], '/mantle': [31, 29, 'i32456653t2577798699753o26877775545655553l2778:;:856887546775j27779;;;668:::9855665h27778;<<8588:::::864664g6788:<<;6798789:::985453e47789;<<7688677789::96444e67889:;<77866777779::96453c467998:;<78868;;87779::7443c67:;:9:;:7868=??<8778::96432a479::88::7786:>>?><977:::8432a38:::88974876=>????;8779:9632a48:::88875878>?????>:779::732a589:877767869>?????><778::842a579987764786:>??????<877::94225457866664786:??????=9878::943a3566666658869;;;;:98889:;;842b5556777589888888889::;;96422b455688858:;;;;;;;;;::864322c34567775666788887665543322e3467776766654444333332222e2447777766653333333322222f24566666655333322322222h2455555554332222222222i34444444422222222222k234444332222022222n2222222b2222s22q'], '/noble': [28, 37, 'h23y9<7x;><82u3<>><:73s6<>?=<=<93p5<>??==>==;5n3:>???>=>==<;5l2;>???>======<:5k9>????>=======;93h3:>????>========<;7g3<>?<<?>>========<;93e2;>?>::>>==========<:5e9>????>============<;8d3<????><<<;<<========;93c6<>?>=<;::::;<======<<:52b8:<;;:998889;<=======<:6d5976765446:<========<:7e56542a5;>>>>======<:8k3;>???>======<;8k6=????>======<;8k9>???>=======<:8j2;>??>========<:6j2;=>>>========<:6j2:=>>>========<95k8;<=========<;83k5;<===<<<<;;;:73k8:;<<<<<<<<;::74k59;=======<;;974j28989;:=<<<;987662h4:;<===<<<<<<<;;:973f49;<==>>>>>>>>=<<;:9632c67;<==>>>>>>>>>==<;:9854c79:<=>>?>>??>>>>==<;:763c6:;;<=????????>>>=;;9873d7;<<===>>>>>>===<;::84f37:<===>>>>>==<<;852j2458798887653e'], '/valence': [30, 26, 'l27962w3<?<:5w7>?;873v7=<;972v5::8642u5==;963u5>?>;;93u:??>;:84u;=;;<9642t7;:788534t6787553492r3?:654338;6r6??<533:=:72q7???=698996r7??;;;;89752q7=>:>8;:854q6<;:9:6985745224k27<??7766654667644f3:;85999::54554442367985563a3=?>;:96322a223c26=>9;=;509??>:84m5>?:<<<83:><;853m25;=<;:947::8742o8;<;952066643p38:9742a232r45343z2b'], '/choregraph': [32, 45, 'n2za4;=:72y>???<7x4>??:962w4<;8665x2885544y344453y202403za4022z02203z07:403y8==8403m59:64e;=964024673h2<>=96e8965305<;;82g3;<;85e3333308=;;83g28:864g3a2598962g546553f23b446652i4223e254c5333i23a22d7=:2a302032g24h6=?=4022a3362e4872g;=<9503b3;=952b5;?<4g8;9642c3=?>>9505===;3d454466653c26:??=929=<:72d5<<748<:3d25<<:948:974d26??97:?=4e48876336334e39;:;9;74f68532a22322c29<;98623e25322d232c38<<;86f25i402a2049;:63e242e33b444323457542b38963f22a4<<9662a232c:==93j8><:602b23b3;;:84j7;;84e4b376862j36443b343:2a22443m2e4;;93203w9>=:422v74:<<9632v428:9852w2205443x438<85y39??=:3x2=??=94x2=?=974y7;;763z5753m'], '/terrane': [31, 27, 'g22z28=<964456762p5<>>>==>>>???9o7=>>>>>>>>>>>=4n8>????>>>>=>>=7223k8??????>======;337=;5h8??????>>===<<;335;>>?=;:::;:06>>?>>>>>===<<<4238>>?????>?<527;;::;;<>====:52249>????????732487887789:<=:32346<????>???:33037667667668942456:>>>>>???=53203888888898887546:>>>>?????=432038889889988987:<===>>?????9323a66667667667689:;<;<<>>>>;4234a78888878878768989999:<==92234a89:99999999976888988899942342a:;<<;;;;;;;:;6667666777523432a8:;::;;;;<;;<7788887887423432a598999999999988:999999963433b466676777789787<<;;;;:;74322b488888787677666:;;;;;;;7432d45788899999888799999996322g2346778878757777887423m34567647867776422p2465799999742u255788842y2442e'], '/aspen': [33, 33, 'o592za4?=773x9=<:69893w6<9;<:94x5<7:=<855v8=<>=:;853v9<>?<;<8333a3297o??=?<;<844208<>;74e442d2;>??<897842:8;==:9d3=<<7c3=<=?=7664449???=;93b4=>>>943a2=9:==8876454:>>;;93b6;=>?:55a4?:;<=<8574599:=:;74a2><>==964a59<;<=9743258:;;><852a8<==;756204688;<745430379<??964a8><<;7543a786865443b8:=??=75202:7875453a24654342c3<??>;64a247685332b245554Cc39==<:54c544334dDGIJHCd6;::743c34435eBGIHFe5788642dEEFCfHJGDe583445eCGFgIKEBeDKC3GDeBKEgJLGCeDLFGFfBLFgJLGCeDLIJg6MGgHFDDeELJIg6LFgHFEDeCEJIgBECBeCKLGEeIJHFgDJFCb2aBMKGFeIKGEgFLGCa223aLLFC223a2ILKIf2DLGB2020223KKEC644302GJLIBfCMG3a34233IKGF4032022BLIBfCLG22022a3FID35b3a3IHhDCgDDBhCCrDECn'], '/nix-redox': [21, 32, 'b752p27753o2787642m2788763m278885n2678973n307995p4:;84p7;:7p2:;:5p6<<82p:=;6p5<<83p9<<7pGOM94nBOOL96nKOMG973lEOOIE885lMNJD06874jHMKFa37862hCMKFBb5774hIMHCd7862fFMIDe3775eCLKFBf6763dILHCg3776F0GFEMJDi57740KNLKFBj7862LONJDk5972LOLGECk430NNJFCBnMLFCpFEr'], '/chaoscontrol': [33, 26, 'i379:::;;9752r7;============;4n3<>>=============:5l4=?>>>===========<;95j7>??????>>>>>>>>=;:::96g2;?????????>>>>>>>=;:::::72d3<??????????>>>>>>>==::::::72b2<???????????>>>>>>===;::::::7b4=???????????>>>>>=====:::::::7a3=???????????>>>>>=====;:::::::7a=??????????>>>>>=======:::::::;20<>?????????>>>>========;:::::95a:==>>>?????>>>==========::::84b279;<==>>??>>===========<:974e6778:<==>>=======>>====764g6777789<=<<;::9988877763i5777777876666666666763k57777777666666666763m477777766666666763o4777776666666762q37777766666763s377776666662u3777666662v426776662y26766zb66o'], '/mneme': [33, 25, 'g::2za6:6772a464u8:8898a>?>9:93l42c6;872a;=75<=:3j7=6d<:4b4524;<92j385d:<5b747:65:92h2<=763b8=8b678455;7i2;95666644;:206652b85n587659<86<82k<7d36;52478=??95k4?9c2:?93a47???;72e23b28c9=<?<3a6>??><952b4;<;;7234b5:;=<6359=???=:69<:8;=<86:<<;6?902448:=>=<:::<:6569;<;95a258:797c379;5305:9643023774e263f99c<<63c222g6f;4b2>;3o2=8a6;8853a5?:3o2<:a6965;820::62v25994684y8<8752x224?;8z229:9=4z04;97zb22x'], '/animus': [18, 38, 'h75n4::3m3:98n9895m99992l89995k3999982j6999:96j7999:97i389999982h69::::985g38:;::::97g58::::::87f48:;:;:99882e68:;:::::9832c589:::999;983c268;:::;::;985c679;::9:::;985b2889<<<><:;;985b487;=>>??=:;9872a468<<?=>??;<98620475:;>?=>??=<:7620687<<=>??>=<;:7850677;;<>??>=<;:7853767:;>>??>><:87853868;=>=?>=><;87533867:<>??=<=::53423868:9=?>>><::66842649<;<;>?>;::66730669<<=<=?><<;765a557:;<=<??<<<864a3789;;<<=?=::763a2689<==<=?=8876c248;<<>>?;8764e59:<>>><973f269;>=<:54h26;>=;6l2<;4f'] },
       RG = [], A0 = [], P = [], IC = [], i;
-  function unpack(d) {                                   // [w, h, cells]: digits 0-4 are coverage, 5-9 the same in the page's second colour, letters runs of empty cells
+  function unpack(d) {                                   // [w, h, cells]: '0'..'?' brightness 0-15, '@'..'O' the same in the page's second colour, 'a'..'z' runs of 2-27 empty cells
     var o = new Uint8Array(d[0] * d[1]), n = 0, c, e;
     for (e = 0; e < d[2].length; e++) { c = d[2].charCodeAt(e); if (c > 96) n += c - 95; else o[n++] = c - 48; }
     return { w: d[0], h: d[1], d: o };
   }
   for (i = 0; i < N; i++) {
     var k0 = i < N0 ? 0 : i < N0 + N1 ? 1 : 2;
-    RG[i] = k0; A0[i] = 6.2832 * (i - [0, N0, N0 + N1][k0]) / CNT[k0] + [1.35, 2.5, .5][k0];
-    P[i] = { x: 0, y: 0, z: 0, sx: 0, sy: 0, k: 1, rp: 4, hw: 4, hh: 4, g: 1 }; IC[i] = unpack(ICON[src[i].getAttribute('href')] || [1, 1, '4']);
+    RG[i] = k0; A0[i] = N === SLOT.length ? 6.2832 * SLOT[i] / N + 1.45 : 6.2832 * (i - [0, N0, N0 + N1][k0]) / CNT[k0] + [1.35, 2.5, .5][k0];   // one bearing each: the system turns as a piece, so no two ever cross
+    P[i] = { x: 0, y: 0, z: 0, sx: 0, sy: 0, k: 1, rp: 4, hw: 4, hh: 4, g: 1 }; IC[i] = unpack(ICON[src[i].getAttribute('href')] || [1, 1, '?']);
     var li = document.createElement('li'), a = document.createElement('a'), h = document.createElement('span'), lb = document.createElement('span');
     a.href = src[i].getAttribute('href'); h.className = 'hit'; lb.className = 'lab cap'; lb.textContent = src[i].querySelector('.name').textContent;
     a.appendChild(h); a.appendChild(lb); li.appendChild(a); list.appendChild(li); links[i] = a; labs[i] = lb;
   }
   var B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], DC = 6.2, FPS = 12,
-      W = 0, H = 0, cell = 3, vw = 0, vh = 0, buf, tint, img, u32, CX = 0, CY = 0, U = 100, port = false, roll = 0, elev = .42, spin = 0,
+      W = 0, H = 0, cell = 3, vw = 0, vh = 0, buf, tint, img, u32, CX = 0, CY = 0, U = 100, U0 = 100, zoom = 1, zoomT = 1, turn = 0, live = false, SR = [0, 0, 0, 0], port = false, roll = 0, elev = .42, spin = 0,
       pal = [0, 0, 0, 0, 0], palC = [0, 0, 0, 0, 0], palD = [0, 0, 0, 0, 0], MK = null, MW = 0, MH = 0, bg = [0, 0, 0], fg = [255, 255, 255], light = false, sel = 0,
       mode = 'closed', fr = 0, tOrb = 0, spd = 1, hover = false, timer = 0, last = 0, clock = 0, G = -1, DX = 0, DY = 0, DR = 0, touch = false,
       rm = matchMedia('(prefers-reduced-motion: reduce)'), mm = matchMedia('(prefers-color-scheme: light)'), q = { x: 0, y: 0, z: 0, sx: 0, sy: 0, k: 1 };
@@ -533,10 +541,16 @@ html.in-orbit .orbit { border-color: var(--frame); }
     W = Math.max(8, Math.ceil(vw / cell)); H = Math.max(8, Math.ceil(vh / cell));
     cv.width = W; cv.height = H; cv.style.width = W * cell + 'px'; cv.style.height = H * cell + 'px';
     buf = new Float32Array(W * H); tint = new Uint8Array(W * H); img = cx.createImageData(W, H); u32 = new Uint32Array(img.data.buffer);
-    port = vh > vw * 1.1; roll = port ? 1.5708 : -.17; elev = port ? .5 : .42; CX = W * (port ? .5 : .54); CY = H * (port ? .39 : .45);
-    var se = Math.sin(elev) * 1.2 + .1; U = port ? Math.min(H * .31, W * .46 / se) : Math.min(W * .37, H * .41 / se);
+    port = vh > vw * 1.1; roll = port ? 1.5708 : -.17; elev = port ? .5 : .5; CX = W * (port ? .5 : .54); CY = H * (port ? .36 : .45);
+    var se = Math.sin(elev) * 1.2 + .1; U0 = port ? Math.min(H * .26, W * .46 / se) : Math.min(W * .37, H * .41 / se); U = U0 * zoom;
     aim(); for (var n = 0; n < N; n++) LW[n] = labs[n].offsetWidth || 80;
-    MK = null; MW = Math.max(9, Math.round(U * (port ? .44 : .32))); MH = Math.round(MW * 367 / 373);          // the Onix mark at the centre, rasterised from the header's path
+    var rr = dlg.querySelector('.o-read').getBoundingClientRect(), dr = dlg.getBoundingClientRect();     // keep stars from under the readout
+    SR = [(rr.left - dr.left) / cell - 3, (rr.top - dr.top) / cell - 3, (rr.right - dr.left) / cell, H];
+    UI.length = 0; [].forEach.call(dlg.querySelectorAll('.o-close, .o-zoom, .o-read, .o-top'), function (el) { var b = el.getBoundingClientRect(); if (b.width) UI.push(b.left - dr.left - dlg.clientLeft, b.top - dr.top - dlg.clientTop, b.right - dr.left - dlg.clientLeft, b.bottom - dr.top - dlg.clientTop); });
+    mark();
+  }
+  function mark() {                                      // the Onix mark at the centre, rasterised from the header's path at the current zoom
+    MK = null; MW = Math.max(9, Math.round(U * (port ? .38 : .25))); MH = Math.round(MW * 367 / 373);
     try {
       var mc = document.createElement('canvas'), mx = mc.getContext('2d'), lp = document.querySelector('.logo path');
       mc.width = MW; mc.height = MH; mx.setTransform(MW / 373, 0, 0, MH / 367, -44 * MW / 373, -41 * MH / 367); mx.fill(new Path2D(lp.getAttribute('d')), 'evenodd');
@@ -555,50 +569,57 @@ html.in-orbit .orbit { border-color: var(--frame); }
   }
   function px(x, y, v, t, f) { if (x < 0 || y < 0 || x >= W || y >= H) return; var p = y * W + x; if (f || v >= buf[p]) { buf[p] = v; tint[p] = t; } }
   function dep(d, k) { return back(d * 1.3 - k * .15); }       // the three orbits open one after another
-  function core(t) {                                     // a soft glow, breathing, with the mark on it
-    var rs = U * .19 * (1 + .04 * Math.sin(t * 1.3)), R2 = rs * 2.3, x0 = Math.max(0, Math.floor(CX - R2)), x1 = Math.min(W - 1, Math.ceil(CX + R2)),
-        y0 = Math.max(0, Math.floor(CY - R2)), y1 = Math.min(H - 1, Math.ceil(CY + R2)), x, y, v, p, mx = Math.round(CX - MW / 2), my = Math.round(CY - MH / 2);
+  function glow(t) {                                     // a soft breathing glow behind everything
+    var rs = U * .17 * (1 + .04 * Math.sin(t * 1.3)), R2 = rs * 2.2, x0 = Math.max(0, Math.floor(CX - R2)), x1 = Math.min(W - 1, Math.ceil(CX + R2)),
+        y0 = Math.max(0, Math.floor(CY - R2)), y1 = Math.min(H - 1, Math.ceil(CY + R2)), x, y, v, p;
     for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) {
-      v = Math.hypot(x + .5 - CX, y + .5 - CY) / rs; v = v <= 1 ? .3 + .1 * (1 - v) : .3 * Math.exp(-(v - 1) * 2.2); p = y * W + x;
-      if (v > buf[p] || v > .24) { buf[p] = v; tint[p] = 0; }
+      v = Math.hypot(x + .5 - CX, y + .5 - CY) / rs; v = v <= 1 ? .3 + .1 * (1 - v) : .3 * Math.exp(-(v - 1) * 2.4); p = y * W + x;
+      if (v > .06) { buf[p] = v; tint[p] = 0; }
     }
+  }
+  function core() {                                      // the mark, in front of the far half of the system and behind the near half
+    var x, y, mx = Math.round(CX - MW / 2), my = Math.round(CY - MH / 2);
     if (!MK) { for (y = -3; y <= 3; y++) for (x = -3; x <= 3; x++) px(Math.round(CX) + x, Math.round(CY) + y, 1, 0, 1); return; }
     for (y = 0; y < MH; y++) for (x = 0; x < MW; x++) if (MK[(y * MW + x) * 4 + 3] > 110) px(mx + x, my + y, 1, 0, 1);
   }
-  function icon(n, grow) {                               // a project's splat in miniature, facing the viewer, scaled by its depth
-    var p = P[n], on = n === sel, ic = IC[n], s = U * (port ? .0074 : .0054) * p.k * (on ? 1.35 : 1) * grow, w = ic.w * s, h = ic.h * s;
-    p.rp = Math.max(w, h) / 2; p.hw = w / 2; p.hh = h / 2; if (grow < .05 || s <= 0) return;
-    var fade = on ? 1 : .62 + .38 * (p.z + 1) / 2, x0 = Math.round(p.sx - w / 2), y0 = Math.round(p.sy - h / 2), x1 = Math.round(p.sx + w / 2), y1 = Math.round(p.sy + h / 2), x, y, a, b, v, c, m, q;
+  function icon(n, grow) {                               // a project's splat in miniature, facing the viewer, scaled by its depth; the active one turns about its upright axis
+    var p = P[n], on = n === sel, ic = IC[n], s = U * (port ? .0074 : .0056) * p.k * (on ? 1.35 : 1) * grow, ct = on ? Math.cos(turn) : 1, sx = s * Math.max(.06, Math.abs(ct)),
+        w = ic.w * sx, h = ic.h * s;
+    p.hw = ic.w * s / 2; p.hh = h / 2; p.rp = Math.max(p.hw, p.hh); if (grow < .05 || s <= 0) return;
+    var fade = (on ? 1 : (.6 + .4 * (p.z + 1) / 2) * .9) * (.5 + .5 * Math.abs(ct)), x0 = Math.round(p.sx - w / 2), y0 = Math.round(p.sy - h / 2), x1 = Math.max(x0 + 1, Math.round(p.sx + w / 2)), y1 = Math.round(p.sy + h / 2),
+        x, y, a, b, v, c, m, q, u;
     for (y = Math.max(0, y0); y < y1 && y < H; y++) for (x = Math.max(0, x0); x < x1 && x < W; x++) {
       v = 0; c = 0;
       for (a = 0; a < 2; a++) for (b = 0; b < 2; b++) {  // four taps, so a shrunken icon keeps its tone
-        m = Math.min(ic.w - 1, Math.floor((x - x0 + .25 + .5 * b) / s)); q = Math.min(ic.h - 1, Math.floor((y - y0 + .25 + .5 * a) / s)); m = ic.d[q * ic.w + m];
-        if (m > 4) { c++; m -= 4; } v += m;
+        u = Math.min(ic.w - 1, Math.floor((x - x0 + .25 + .5 * b) / sx)); if (ct < 0) u = ic.w - 1 - u;                 // its back is its mirror image
+        q = Math.min(ic.h - 1, Math.floor((y - y0 + .25 + .5 * a) / s)); m = ic.d[q * ic.w + u];
+        if (m > 15) { c++; m -= 16; } v += m;
       }
-      if (!v) continue;
-      v = .16 + .84 * v / 16; buf[y * W + x] = v * (on ? 1 : .86) * fade; tint[y * W + x] = on ? (c > 1 ? 2 : 1) : 0;
+      if (v < 5) continue;
+      buf[y * W + x] = (.12 + .88 * v / 60) * fade; tint[y * W + x] = on ? (c > 1 ? 2 : 1) : 0;
     }
   }
   var ord = [];
   function scene(t, d) {                                 // d: how far the system has opened, 0 to 1
     var n, k, a, x, y, v, RM = Math.hypot(W, H) * .56, show = Math.min(1, d * 2);
-    buf.fill(0); tint.fill(0);
+    buf.fill(0); tint.fill(0); if (d > .5) glow(t);
     for (n = 0; n < NST; n++) {                          // stars drift outward: the push through the door never quite stops
       var u = ST[n * 4 + 1] + t * ST[n * 4 + 2]; u -= Math.floor(u); if (u < .1 || ST[n * 4 + 3] > show) continue;
-      a = ST[n * 4]; v = Math.pow(u, 1.7) * RM; x = Math.round(CX + Math.cos(a) * v); y = Math.round(CY + Math.sin(a) * v * .82);
+      a = ST[n * 4]; v = Math.pow(u, 1.7) * RM; x = Math.round(W * .5 + Math.cos(a) * v); y = Math.round(H * .46 + Math.sin(a) * v * .82);
+      if (x >= SR[0] && x <= SR[2] && y >= SR[1]) continue;
       v = u > .5 || (ST[n * 4 + 3] > .6 && ((t * 2 + n) & 3) === 0) ? .5 : .26; px(x, y, v, 0); if (u > .78 && ST[n * 4 + 3] > .7) px(x + 1, y, .26, 0);
     }
     for (k = 0; k < 3; k++) {                            // the orbits, dotted, brighter on the near side and for the selected project's own
       var dk = dep(d, k), r = RR[k] * dk, cnt = Math.max(20, Math.round(6.2832 * r * U / 3.2)); if (dk < .05) continue;
       for (n = 0; n < cnt; n++) {
-        pr(r, 6.2832 * n / cnt + spin + 6.2832 * t / PER[k]);
+        pr(r, 6.2832 * n / cnt + spin + 6.2832 * t / PER);
         if (q.z < 0 && (n & 1)) continue;
         px(Math.round(q.sx - .5), Math.round(q.sy - .5), k === RG[sel] && q.z >= 0 ? .5 : .26, 0);
       }
     }
     for (n = 0; n < N; n++) {
       k = RG[n]; var dn = dep(d, k);
-      pr(RR[k] * dn, A0[n] + spin + 6.2832 * t / PER[k] - (1 - dn) * 2.6);
+      pr(RR[k] * dn, A0[n] + spin + 6.2832 * t / PER - (1 - dn) * 2.6);
       var p = P[n]; p.x = q.x; p.y = q.y; p.z = q.z; p.sx = q.sx; p.sy = q.sy; p.k = q.k; p.g = Math.min(1, dn * 1.4); ord[n] = n;
     }
     ord.length = N; ord.sort(function (m, o) { return P[m].z - P[o].z; });
@@ -607,11 +628,14 @@ html.in-orbit .orbit { border-color: var(--frame); }
       for (n = Math.round(.26 * U / 4); n < cn; n++) { pr(n * 4 / U, spin + k * 1.5708); px(Math.round(q.sx - .5), Math.round(q.sy - .5), .26, 0); }
     }
     for (n = 0; n < N; n++) if (P[ord[n]].z < 0) icon(ord[n], P[ord[n]].g);
-    core(t);
+    core();
     for (n = 0; n < N; n++) if (P[ord[n]].z >= 0) icon(ord[n], P[ord[n]].g);
     if (d > .95) {                                       // selection brackets, breathing on twos
       var s = P[sel], bw = Math.round(s.hw + 3 + ((t * 2 | 0) & 1)), bh = Math.round(s.hh + 3 + ((t * 2 | 0) & 1)), ax = Math.round(s.sx - .5), ay = Math.round(s.sy - .5), c, e;
-      for (c = 0; c < 4; c++) { var gx = c & 1 ? 1 : -1, gy = c & 2 ? 1 : -1; for (e = 0; e < 4; e++) { px(ax + gx * bw, ay + gy * (bh - e), 1, 0, 1); px(ax + gx * (bw - e), ay + gy * bh, 1, 0, 1); } }
+      for (k = 0; k < 2; k++) for (c = 0; c < 4; c++) { var gx = c & 1 ? 1 : -1, gy = c & 2 ? 1 : -1; for (e = 0; e < 4; e++) {
+        if (k) { px(ax + gx * bw, ay + gy * (bh - e), 1, 0, 1); px(ax + gx * (bw - e), ay + gy * bh, 1, 0, 1); }
+        else for (a = -1; a <= 1; a++) for (v = -1; v <= 1; v++) { px(ax + gx * bw + a, ay + gy * (bh - e) + v, 0, 0, 1); px(ax + gx * (bw - e) + a, ay + gy * bh + v, 0, 0, 1); }
+      } }
     }
   }
   // dither to the page's five grays. A flood of light (centre fx, fy; radius fr; dithered edge) covers the scene; with `clear`
@@ -626,7 +650,7 @@ html.in-orbit .orbit { border-color: var(--frame); }
     }
     cx.putImageData(img, 0, 0);
   }
-  var rects = [], lord = [];
+  var rects = [], lord = [], UI = [];
   function hit(x0, y0, x1, y1) {
     if (x0 < 8 || x1 > vw - 8 || y0 < 8 || y1 > vh - 8) return true;
     for (var n = 0; n < rects.length; n += 4) if (x0 < rects[n + 2] + 4 && x1 > rects[n] - 4 && y0 < rects[n + 3] + 2 && y1 > rects[n + 1] - 2) return true;
@@ -635,22 +659,25 @@ html.in-orbit .orbit { border-color: var(--frame); }
   function layout() {                                    // move each link onto its icon; labels that would collide give way to nearer ones
     var n, m, e; rects.length = 0;
     for (n = 0; n < N; n++) { lord[n] = n; rects.push((P[n].sx - P[n].hw) * cell, (P[n].sy - P[n].hh) * cell, (P[n].sx + P[n].hw) * cell, (P[n].sy + P[n].hh) * cell); }
-    e = U * .19 * cell; rects.push(CX * cell - e, CY * cell - e, CX * cell + e, CY * cell + e);
+    for (n = 0; n < UI.length; n++) rects.push(UI[n]);                                                           // and of the controls and the readout
+    e = U * .16 * cell; rects.push(CX * cell - e, CY * cell - e, CX * cell + e, CY * cell + e);
     lord.sort(function (a, b) { return (b === sel) - (a === sel) || P[b].z - P[a].z; });
     for (m = 0; m < N; m++) {
-      n = lord[m]; var p = P[n], X = p.sx * cell, Y = p.sy * cell, hr = Math.max(p.hw * cell + 5, 20), w = LW[n], l = links[n], cls = '', ok = true,
+      n = lord[m]; var p = P[n], X = Math.round(p.sx * cell), Y = Math.round(p.sy * cell), hr = Math.max(p.hw * cell + 5, 20), w = LW[n], l = links[n], cls = '', ok = true,
           rx = X + hr + 3, lx = X - hr - 3 - w;
-      if (!hit(rx, Y - 11, rx + w, Y + 11)) rects.push(rx, Y - 11, rx + w, Y + 11);
-      else if (!hit(lx, Y - 11, lx + w, Y + 11)) { rects.push(lx, Y - 11, lx + w, Y + 11); cls = 'l'; }
+      var left = l.className.indexOf('l') === 0, fr0 = left ? lx : rx, sc0 = left ? rx : lx;                       // try the side it is on first, so labels do not flip back and forth
+      if (!hit(fr0, Y - 11, fr0 + w, Y + 11)) { rects.push(fr0, Y - 11, fr0 + w, Y + 11); cls = left ? 'l' : ''; }
+      else if (!hit(sc0, Y - 11, sc0 + w, Y + 11)) { rects.push(sc0, Y - 11, sc0 + w, Y + 11); cls = left ? '' : 'l'; }
       else ok = false;
       if (!ok && n !== sel) cls += ' h';
       if (p.z < -.15) cls += ' far';
       if (n === sel) cls += ' sel';
       if (l.className !== cls) l.className = cls;
-      l.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px)'; l.style.zIndex = n === sel ? 200 : 100 - m; l.style.setProperty('--r', hr.toFixed(1) + 'px'); l.style.setProperty('--rh', Math.max(p.hh * cell + 5, 20).toFixed(1) + 'px');
+      l.style.transform = 'translate(' + X + 'px,' + Y + 'px)'; l.style.zIndex = n === sel ? 200 : 100 - m; l.style.setProperty('--r', Math.round(hr) + 'px'); l.style.setProperty('--rh', Math.round(Math.max(p.hh * cell + 5, 20)) + 'px');
     }
   }
-  function select(n, focus) {
+  function select(n, focus, by) {
+    if ((n + N) % N !== sel) turn = 0; if (by) live = true;
     sel = (n + N) % N; var s = src[sel];
     elIdx.textContent = (sel < 9 ? '0' : '') + (sel + 1) + ' / ' + N; elName.textContent = s.querySelector('.name').textContent;
     elWhat.textContent = s.querySelector('.what').textContent; elOpen.href = links[sel].href;
@@ -666,16 +693,21 @@ html.in-orbit .orbit { border-color: var(--frame); }
       else if (f < 9) { if (f === 7) { document.documentElement.classList.add('in-orbit'); D.hold(true); } present(0, 0, 1e6, 1, false); }
       else if (f < 24) {                                                                        // it draws back into a sun; the orbits swing open
         d = (f - 8) / 15; tOrb += 1 / FPS; scene(tOrb, d);
-        var rs = U * .2, c = sm(0, .55, d), far = Math.hypot(W, H) * .5 + 10;
+        var rs = U * .17, c = sm(0, .55, d), far = Math.hypot(W, H) * .5 + 10;
         present(CX, CY, d < .55 ? far + (rs - far) * c : -1, 9, false); layout();
         if (f === 17) { dlg.classList.add('on'); links[sel].focus(); }
       } else { mode = 'idle'; fr = 0; step(); }
       return;
     }
-    if (mode === 'idle') { spd += ((hover ? .12 : 1) - spd) * .35; tOrb += spd / FPS; redraw(); return; }
+    if (mode === 'idle') {
+      spd += ((hover ? .12 : 1) - spd) * .35; tOrb += spd / FPS;
+      if (live || turn > 0) { turn += 6.2832 / 26; if (turn >= 6.2832 - .01) turn = live ? turn - 6.2832 : 0; }              // the active icon turns; let go and it finishes the turn
+      if (Math.abs(zoomT - zoom) > .002) { zoom += (zoomT - zoom) * .45; U = U0 * zoom; mark(); }
+      redraw(); return;
+    }
     if (mode === 'out') {
       if (f < 5) { d = 1 - (f + 1) / 5; tOrb += 1 / FPS; scene(tOrb, d * .77); present(0, 0, -1, 1, false); }
-      else if (f < 8) { d = (f - 4) / 3; scene(tOrb, 0); present(CX, CY, U * .2 + (Math.hypot(W, H) * .5 + 10) * d * d, 9, false); }
+      else if (f < 8) { d = (f - 4) / 3; scene(tOrb, 0); present(CX, CY, U * .17 + (Math.hypot(W, H) * .5 + 10) * d * d, 9, false); }
       else if (f < 14) { if (f === 8) { document.documentElement.classList.remove('in-orbit'); D.hold(false); } d = 1 - (f - 7) / 6; present(DX, DY, DR * d * d, 7, true); }
       else done();
     }
@@ -692,7 +724,7 @@ html.in-orbit .orbit { border-color: var(--frame); }
   function open(instant) {
     if (mode !== 'closed') return;
     if (!dlg.open) dlg.showModal();
-    theme(); size(); select(sel, false); spin = 0; spd = 1; hover = false; fr = 0; last = 0;
+    zoom = zoomT = 1; turn = 0; live = false; theme(); size(); select(sel, false); spin = 0; spd = 1; hover = false; fr = 0; last = 0;
     if (instant || rm.matches) {
       mode = 'idle'; document.documentElement.classList.add('in-orbit'); D.hold(true); dlg.classList.add('on'); redraw(); links[sel].focus();
     } else { mode = 'in'; cx.clearRect(0, 0, W, H); step(); }
@@ -720,23 +752,33 @@ html.in-orbit .orbit { border-color: var(--frame); }
   dlg.addEventListener('keydown', function (e) {
     if (mode !== 'idle' || e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key, s = k === 'ArrowRight' || k === 'ArrowDown' ? 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? -1 : 0;
-    if (s) { e.preventDefault(); select(sel + s, true); }
+    if (s) { e.preventDefault(); select(sel + s, true, true); }
+    else if (k === '+' || k === '=') zoomBy(1.25); else if (k === '-' || k === '_') zoomBy(.8); else if (k === '0') zoomBy(1 / zoomT);
   });
   links.forEach(function (l, n) {
     l.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
-    l.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !drag) { hover = true; select(n, false); } });
-    l.addEventListener('pointerleave', function () { hover = false; });
-    l.addEventListener('focus', function () { if (sel !== n) select(n, false); });
-    l.addEventListener('click', function (e) { if (touch && sel !== n) { e.preventDefault(); select(n, false); } touch = false; });   // touch: first tap selects, second opens
+    l.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !drag) { hover = true; select(n, false, true); } });
+    l.addEventListener('pointerleave', function (e) { hover = false; if (e.pointerType === 'mouse') live = false; });
+    l.addEventListener('focus', function () { if (sel !== n) select(n, false, true); });
+    l.addEventListener('click', function (e) { if (touch && sel !== n) { e.preventDefault(); select(n, false, true); } touch = false; });   // touch: first tap selects, second opens
   });
-  var drag = false, px0 = 0, py0 = 0;
-  cv.addEventListener('pointerdown', function (e) { if (mode !== 'idle') return; drag = true; px0 = e.clientX; py0 = e.clientY; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); dlg.classList.add('drag'); });
+  function zoomBy(f) { zoomT = Math.max(.6, Math.min(2.6, zoomT * f)); if (rm.matches && mode === 'idle') { zoom = zoomT; U = U0 * zoom; mark(); redraw(); } }
+  dlg.addEventListener('wheel', function (e) { e.preventDefault(); if (mode === 'idle') zoomBy(Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * (e.ctrlKey ? .01 : .0022))); }, { passive: false });
+  [].forEach.call(dlg.querySelectorAll('.o-zoom button'), function (b) { b.addEventListener('click', function () { zoomBy(b.getAttribute('data-z') === 'in' ? 1.3 : 1 / 1.3); }); });
+  var drag = false, px0 = 0, py0 = 0, pts = {}, pinch = 0;
+  function gap() { var k = Object.keys(pts); return k.length < 2 ? 0 : Math.hypot(pts[k[0]][0] - pts[k[1]][0], pts[k[0]][1] - pts[k[1]][1]); }
+  cv.addEventListener('pointerdown', function (e) {
+    if (mode !== 'idle') return; pts[e.pointerId] = [e.clientX, e.clientY]; pinch = gap();
+    drag = !pinch; px0 = e.clientX; py0 = e.clientY; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); dlg.classList.add('drag');
+  });
   cv.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return; pts[e.pointerId] = [e.clientX, e.clientY];
+    if (pinch) { var g = gap(); if (g > 0) { zoomBy(g / pinch); pinch = g; } return; }                                   // two fingers: zoom
     if (!drag) return; var dx = e.clientX - px0, dy = e.clientY - py0; px0 = e.clientX; py0 = e.clientY;
     spin -= (port ? dy : dx) * .006; elev = Math.max(.22, Math.min(.85, elev + (port ? -dx : dy) * .003));
     if (rm.matches) redraw();
   });
-  function drop() { drag = false; dlg.classList.remove('drag'); }
+  function drop(e) { delete pts[e.pointerId]; pinch = 0; drag = false; if (!Object.keys(pts).length) dlg.classList.remove('drag'); }
   cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
   window.addEventListener('resize', function () { if (mode === 'closed') return; size(); if (mode === 'idle') redraw(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
